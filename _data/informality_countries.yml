@@ -38,9 +38,9 @@
 - iso: cl
   name_en: "Chile"
   name_es: "Chile"
-  since: 2017
-  source_en: "the National Employment Survey (ENE) of Chile's INE"
-  source_es: "la Encuesta Nacional de Empleo (ENE) del INE de Chile"
+  since: 2000
+  source_en: "the National Employment Survey (ENE) of Chile's INE and the CASEN survey of the Ministry of Social Development and Family"
+  source_es: "la Encuesta Nacional de Empleo (ENE) del INE de Chile y la encuesta CASEN del Ministerio de Desarrollo Social y Familia"
 - iso: pe
   name_en: "Peru"
   name_es: "Perú"
@@ -65,3 +65,9 @@
   since: 2010
   source_en: "the Integrated Household Survey (GEIH) of Colombia's DANE"
   source_es: "la Gran Encuesta Integrada de Hogares (GEIH) del DANE de Colombia"
+- iso: gt
+  name_en: "Guatemala"
+  name_es: "Guatemala"
+  since: 2025
+  source_en: "the Continuous National Employment and Income Survey (ENEIC) of Guatemala's INE"
+  source_es: "la Encuesta Nacional de Empleo e Ingresos Continua (ENEIC) del INE de Guatemala"
