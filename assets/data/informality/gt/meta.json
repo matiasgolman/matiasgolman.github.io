@@ -1,0 +1,24 @@
+{
+  "pais": "Guatemala",
+  "iso": "gt",
+  "generado": "2026-11-29 15:35:09",
+  "fuente_calculo": "Python (cubo_py/pais_guatemala.py)",
+  "ultimo_trimestre": {
+    "y": 2026,
+    "q": 1
+  },
+  "inicio_oficial": {
+    "y": 2024,
+    "q": 4
+  },
+  "ultimo_anio": 2025,
+  "primer_anio": {
+    "1": 2025,
+    "2": 2025
+  },
+  "base_deflactor": {
+    "y": 2026,
+    "q": 1
+  },
+  "validacion": "26 de 26 contrastes clave (tasa de informalidad oficial del INE por trimestre 2024T4-2026T1: nacional, tres dominios y sexo en 2026T1) dentro de 0.1 pp, diferencia maxima 0.050 pp; el INE no publica la informalidad por edad. Poblacion ocupada (6/6) e ingreso laboral promedio (5/5) iguales a los publicados"
+}

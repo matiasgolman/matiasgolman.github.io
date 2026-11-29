@@ -1553,6 +1553,10 @@ const mercX = lon => lon * Math.PI/180;
 const mercY = lat => { const r = Math.max(-85, Math.min(85, lat)) * Math.PI/180; return -Math.log(Math.tan(Math.PI/4 + r/2)); };
 const ringsOf = geom => geom.type === "Polygon" ? geom.coordinates : geom.coordinates.flat();
 async function renderMap(){
+  /* countries whose public microdata have no subnational code (Guatemala's ENEIC, 2026-11-29): no "geo" in paises.json, no map card */
+  const mapCard = $("#mapChart").closest(".card");
+  if(!C().geo){ mapCard.style.display = "none"; $("#mapLoad").hidden = true; postHeight(); return; }
+  mapCard.style.display = "";
   $("#mapLoad").hidden = false;
   const x = iso;
   try{
@@ -1870,7 +1874,7 @@ function buildControls(keepValues){
   /* surveys without income (Chile's ENE): no income metrics and no quintile */
   const M = Object.assign({}, METRICS); if(C().sin_ingresos){ delete M.media_ingreso; delete M.mediana_ingreso; }
   fillSelect($("#fMetric"), dictEntries(M), keep && M[keep.metric] ? keep.metric : "tasa_informalidad");
-  const Pp = Object.assign({}, P); if(!C().area) delete Pp.area; if(C().sin_ingresos) delete Pp.quintil;   // only countries whose cube has area.csv (paises.json: "area": true); Argentina's EPH is urban only
+  const Pp = Object.assign({}, P); if(!C().area) delete Pp.area; if(C().sin_ingresos) delete Pp.quintil; if(!C().geo) delete Pp.provincia;   /* no subnational code (Guatemala) */   // only countries whose cube has area.csv (paises.json: "area": true); Argentina's EPH is urban only
   fillSelect($("#fParam"),  dictEntries(Pp), keep && Pp[keep.param] ? keep.param : "all");
   fillSelect($("#fType"),   dictEntries(CHARTS), keep?keep.type:"line");
   fillSelect($("#fGender"), opts("g"), keep?keep.g:99);
