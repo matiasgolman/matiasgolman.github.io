@@ -1,7 +1,7 @@
 {
   "pais": "Guatemala",
   "iso": "gt",
-  "generado": "2026-11-29 15:35:09",
+  "generado": "2026-11-30 22:44:42",
   "fuente_calculo": "Python (cubo_py/pais_guatemala.py)",
   "ultimo_trimestre": {
     "y": 2026,
@@ -13,12 +13,26 @@
   },
   "ultimo_anio": 2025,
   "primer_anio": {
-    "1": 2025,
-    "2": 2025
+    "1": 2013,
+    "2": 2013
   },
   "base_deflactor": {
     "y": 2026,
     "q": 1
   },
-  "validacion": "26 de 26 contrastes clave (tasa de informalidad oficial del INE por trimestre 2024T4-2026T1: nacional, tres dominios y sexo en 2026T1) dentro de 0.1 pp, diferencia maxima 0.050 pp; el INE no publica la informalidad por edad. Poblacion ocupada (6/6) e ingreso laboral promedio (5/5) iguales a los publicados"
+  "validacion": "26 de 26 contrastes clave (tasa de informalidad oficial del INE por trimestre 2024T4-2026T1: nacional, tres dominios y sexo en 2026T1) dentro de 0.1 pp, diferencia maxima 0.050 pp; el INE no publica la informalidad por edad. Poblacion ocupada (6/6) e ingreso laboral promedio (5/5) iguales a los publicados. Serie larga ENEI 2013-2021 (otra encuesta del INE, quiebre declarado frente a la ENEIC): 18 de 18 contrastes de la tasa oficial (ENEI 2018-2, ENEI 2019-2, ENEI 2021-1: nacional, sexo y dominios) dentro de 0.1 pp, diferencia maxima 0.04 pp; las demas rondas, sin cifra oficial a mano",
+  "serie_larga": {
+    "fuente": "ENEI (INE), promedio de las rondas del anio",
+    "anios": [
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2021
+    ],
+    "quiebre": "ENEI hasta 2021 | ENEIC desde 2024T4 (otra encuesta y otra boleta)"
+  }
 }
