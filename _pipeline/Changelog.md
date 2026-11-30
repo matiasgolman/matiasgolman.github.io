@@ -1,5 +1,11 @@
 # Changelog / bitácora del sitio personal
 
+## 2026-11-29 — barrido semanal
+- Sin comentario de Matías ni respuestas en el Excel; To-Do vacío.
+- Detectado: Matías subió el 23/11 (`b42800a`, push) la nota y los reportes de escuelas y los layouts `nota`/`reporte` → el pedido del 13/11 queda sólo con `_data/projects_*.yml`. `Changelog-MatiPC.md` ya está unido acá (borrado sin commit). Versión del 25/11 de la nota de escuelas, sin commit. Panel: Guatemala (`d666437`) y la semana del Mapa.
+- `En una pantalla` reescrita (sale el bloque de la corrida 8, 19/10) y cabecera al día.
+- NEXT: formato de notas (pedido 22/11), `projects_*.yml`, commit/push de lo pendiente, capturas de AraucariaSpotter.
+
 ## 2026-11-22 — barrido semanal
 - Archivado y vaciado el COMENTARIO del 22/11 (formato de todas las notas; lo dejó la tarea de notas de Bariloche): es trabajo de fondo, quedó como Pedido de Matías arriba de la COLA y primero en `En una pantalla`. Sin respuestas en el Excel.
 - El pedido del 13/11 (reporte de escuelas) quedó anotado con el avance de Bariloche (18–20/11, sin push). Cinco líneas `[x]` del Mapa de informalidad que estaban sobre la cabecera, movidas a la COLA. Cabecera al día (panel con 11 países).
@@ -41,6 +47,26 @@
 ## 2026-11-09 — Araucaria Spotter en Google Play (commit `afb36f5`, con Matías, desde la sesión de la app)
 - `/araucariaspotter/` y `/es/araucaria/`: botón «Get it on Google Play / Descargala en Google Play», botón secundario a la app web y un código QR desplegable (`assets/img/qr-araucaria-google-play.png`, apunta a la ficha de Play; verificado al decodificarlo). Notas de `projects.yml` y `projects_es.yml`: «disponible en Google Play y como app web». Estilos `.btn--ghost`, `.app-links` y `details.qr` en `main.scss`.
 - Se hizo desde un clon en la nube porque `git status` en la copia local da «index file open failed» (OneDrive): **hacer Pull en GitHub Desktop** antes de tocar el repo.
+
+## 2026-11-08 — barrido semanal
+- Sin comentario de Matías ni respuestas del Excel. Cabecera y «En una pantalla» al día con la semana (Notas de interés, Chile y Paraguay en el panel, 2T2026 de Argentina).
+- COLA: cerrado el ítem de Paraguay (resuelto por `b1bd473`). To-Do: el ítem de fin de mes pasa al formato `**1. Título.**` para que lo lea el tracker.
+- Esta entrada va acá porque `Changelog.md` no se puede leer desde la VM (conflicto de OneDrive; ver «En una pantalla»).
+- NEXT: capturas de AraucariaSpotter y unir los dos changelogs.
+
+## 2026-11-05 — tracker (despacho de tus respuestas)
+- COMENTARIO DE MATIAS despachado (hecho): Sección Bariloche publicada como nota el 04/11 con OK de Matías
+
+## 2026-11-04 (2) — «Notas de interés / News articles» (commit `645c2f4`, con Matías)
+- Nombres nuevos; las páginas en inglés pasan a `/articles/` (redirecciones desde `/commentary/`). Columna única centrada (48rem) para texto, figuras, cuadros y mapa. El copete y el resumen de fin de mes explican que la nota responde a la frase del Presidente del 19/10.
+- El commit anterior se reescribió con autor Claude (`a94f597` → `4b48976`) y se forzó el push, con OK de Matías.
+- Pedido en el ESTADO de Bariloche: generar `m0_delegaciones` en las cuatro versiones (hoy va la clara sacada del PDF).
+
+## 2026-11-04 — sección «Notas / Commentary» (commit `4b48976`, antes `a94f597`, con Matías)
+- Nueva sección para las notas en diarios, cada una con su reporte técnico, en castellano e inglés. Layout `_layouts/nota.html`: resumen de la nota, enlace al medio (o «sale en…» mientras no se publica), reporte completo (figuras en los dos temas, cuadros, notas al pie) y PDF.
+- Piezas: «No llegar a fin de mes» (`/es/notas/no-llegar-a-fin-de-mes/`, `/commentary/making-ends-meet/`; El Economista, por salir) y Bariloche escuelas (`/es/notas/bariloche-escuelas/`, `/commentary/bariloche-schools/`; inédita, con el mapa interactivo).
+- Menú: «Notas» / «Commentary». `/notes/` y `/blog/` redirigen a `/commentary/`; `/notas/no-llegar-a-fin-de-mes/` redirige a la página en castellano (era el enlace viejo de la nota).
+- Los reportes salen de los proyectos: fin de mes con `Investigacion/Notas nacionales/2026-10_fin-de-mes/codigo/13_sitio.py RAIZ REPO` (escribe `_includes/notas/fin-de-mes_reporte_*.html` y las figuras); Bariloche con el script de conversión del sitio/ del proyecto (incluido en el commit como `_includes/notas/bariloche-escuelas_reporte_*.html`). El mapa m0 de delegaciones no estaba en el disco: se sacó del PDF del reporte (sólo versión clara).
 
 ## 2026-11-04 — desde el proyecto «Trabajador adicional» (sesión con Matías)
 - Nueva carpeta `notas/no-llegar-a-fin-de-mes/`: reporte técnico ES (`index.html`) y EN (`en/index.html`), autocontenidos (fuentes y figuras embebidas, sin front matter: Jekyll los copia tal cual), `interactivo.html` (gráfico solo, para embeber por iframe; `?tema=oscuro`), `reporte_es.pdf`, `reporte_en.pdf`, `datos_graficos.xlsx`. Entrada en `es/notas.md`. Se generan en `Investigacion/Notas nacionales/2026-10_fin-de-mes/` (código `11_render.py`); si cambian, se vuelven a copiar. Falta el push (To-Do).

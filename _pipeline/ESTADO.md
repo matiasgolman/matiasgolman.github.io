@@ -4,11 +4,11 @@
 > `COMENTARIO DE MATIAS`, `En una pantalla`, la `COLA DE TRABAJO`, y `To-Do-Matias.md`.
 > Las reglas de higiene de estos archivos están en `LEEME.md` y son parte del trabajo.
 
-**Última actualización:** 2026-11-22 (barrido semanal; esta semana: Bariloche subió la nota de escuelas v4.6 y las páginas de reporte separadas, 18–20/11, sin push; el panel sumó Perú, Bolivia, Uruguay y Colombia, 17–21/11, Mapa de informalidad)
+**Última actualización:** 2026-11-29 (barrido semanal; esta semana: Matías subió el 23/11 la nota y el reporte de escuelas con los layouts `nota`/`reporte` (`b42800a`, push); el panel sumó Guatemala (`d666437`, 29/11), Chile CASEN 2000–2024 con ingresos, México y Brasil 2026T3, Colombia 2010–, selector de países en «Comparar» (Mapa de informalidad, 24–29/11); versión del 25/11 de la nota de escuelas sin commit)
 **Actualizado por:** Claude
 **Avance:** 90%
-**Fase:** Mantenimiento — sitio en línea con «Notas de interés / News articles»; el panel (11 países) lo actualiza el proyecto Mapa de informalidad
-**Próximo hito:** Formato nuevo de las notas (pedido 22/11) y cierre del reporte «Escuelas y demografía» (revisar, sumar a proyectos, push); capturas de AraucariaSpotter (pedido 30/10)
+**Fase:** Mantenimiento — sitio en línea con «Notas de interés / News articles»; el panel (12 países, con Guatemala) lo actualiza el proyecto Mapa de informalidad
+**Próximo hito:** Formato nuevo de las notas (pedido 22/11); sumar «Bariloche en datos» a `_data/projects_*.yml` y commit de la versión del 25/11 de la nota de escuelas; capturas de AraucariaSpotter (pedido 30/10)
 **Tarea agendada:** manual (el panel lo toca la tarea de Mapa de informalidad)
 **Fase actual:** Fase 3 — el sitio está vivo y bilingüe, y empezó el trabajo sobre las
 herramientas. Esta corrida **rehizo el panel de informalidad de punta a punta**: datos separados
@@ -36,45 +36,30 @@ scroll.
 
 ## En una pantalla
 
-> **Panel de informalidad, 2026-11-03 (Encuestas LATAM, con Matías):** commits `0b383da` y `13a4a57` — año base de los ingresos visible,
-> llamado «Muestra chica» (n < 30) en la esquina del gráfico, solapa «Observaciones», métrica «Cantidad de ocupados (miles)»; los datos de
-> los seis países tienen columnas nuevas de n y ocupados; Costa Rica ya tiene urbano/rural. Detalle en el ESTADO de Encuestas LATAM.
+> **Lo primero en la próxima sesión (barrido 29/11):**
+> 1. **Pedido de Matías del 22/11** (arriba de la COLA): formato de todas las notas — lista con resumen + enlace al medio; en la nota, dos botones arriba de todo (columna en el medio y reporte técnico); descarga del PDF sólo en la página del reporte; traducciones al inglés no literales; campos nuevos del front matter documentados en el LEEME. `_layouts/nota.html` sigue como lo dejó Bariloche el 20/11 (botón al reporte con `report_url`): todavía no tiene el formato pedido.
+> 2. **Pedido del 13/11, casi cerrado:** Matías hizo commit y push el 23/11 (`b42800a`, «notas y mas») de la nota de escuelas, las páginas de reporte (es/en, también las de «No llegar a fin de mes») y los layouts `nota`/`reporte`. Falta sumar «Bariloche en datos» a `_data/projects_es.yml` y `projects_en.yml` (todavía no está).
+> 3. **Sin commit en la copia local:** versión del 25/11 de la nota de escuelas (texto en inglés retocado, reporte HTML, PDFs y figuras f2/f5/f6/f7), seguramente desde «Bariloche en datos»; revisar en la vista previa y commit/push de Matías. También el borrado de `Changelog-MatiPC.md` (su contenido ya está unido en `Changelog.md`) y las líneas nuevas de ESTADO/Changelog.
+> 4. Capturas de Google Play de AraucariaSpotter (pedido 30/10; capturas de WhatsApp del 22/10 en este `_pipeline`).
+> 5. La rama local está 8 commits adelante de `origin/main` según la copia local (commits del Mapa del 24–29/11): confirmar en GitHub Desktop que estén subidos (Pull/Push antes de tocar el repo; OneDrive).
 
-> **Lo primero en la próxima sesión (barrido 22/11):** (1) el **Pedido de Matías del 22/11** arriba de la COLA: formato de todas las notas (lista con resumen + enlace al medio; en la nota, dos botones arriba de todo: columna en el medio y reporte técnico; descarga del PDF sólo en la página del reporte; traducciones al inglés no literales; campos nuevos del front matter documentados en el LEEME); (2) cerrar el pedido del 13/11: la nota de escuelas v4.6 y las páginas de reporte ya están en el repo (Bariloche, 18–20/11) **sin commit ni push** — revisar en la vista previa, sumar «Bariloche en datos» a `_data/projects_*.yml`, push de Matías; (3) capturas de Google Play de AraucariaSpotter (pedido 30/10); (4) unir `Changelog-MatiPC.md` en `Changelog.md` y borrar la copia; (5) `git` local con OneDrive: Pull en GitHub Desktop antes de tocar el repo.
-> Semana del 16–22/11: panel con Perú (`1f562df`), Bolivia (`5ade429`), Uruguay (`ca022db`, `4aa7370`), Colombia (`8a01bc5`, `46217bd`), colores fijos por país (`82af1ef`) y nota de ingresos por país (`b61800d`), todo de Mapa de informalidad; Bariloche dejó sin push los layouts `nota`/`reporte` y las páginas de reporte (20/11).
+> **Semana del 23–29/11 (panel, todo del proyecto Mapa de informalidad):** Colombia 2010– y colores por país (`ba40d18`), Brasil 2026T3 y Uruguay 2021 (`388aa3c`), México 2026T3 (`a1b5410`), Bolivia EH 2020–2021 (`d27430d`), selector de países en «Comparar» (`1d8d5b3`), Chile con CASEN 2000–2024 e ingresos (`a835147`, `c39a759`) y **Guatemala** (ENEIC 2024T4–2026T1, sin mapa; `d666437`, 29/11; también `_data/informality_countries.yml`).
 
-> **CORRIDA 8 — CERRADA (19/10).** Costa Rica arreglada y al día, el panel separado del sitio.
-
-- **El error de Costa Rica (`r(459)` en el paso 3)** era del INEC: en 2022T2–T4 le dio el mismo
-  consecutivo (1050) a dos segmentos de regiones distintas. Revisados los 64 trimestres, es el
-  único caso. La región entró a la clave del panel y del hogar. Falta que Matías corra el master
-  en Stata para confirmarlo (to-do 5).
-- **Definición de la OIT en la limpieza de Costa Rica**: `sector_ciet15`, `informal_ciet17` y
-  `emp_ciet17`, con el algoritmo SIALC. La OIT da entre 1,4 y 4,4 puntos menos que el INEC, y
-  todo informal para la OIT lo es para el INEC (detalle en `HOMOGENEIZACIONES.md` §2.1.1).
-- **Costa Rica llega a 2026T2** en el sitio (réplica en Python): los seis `.sav` nuevos, el IPC
-  hasta 2026T3 (y corregido el 4T2025, que promediaba dos meses) y la validación con el INEC (9
-  de 9 contrastes).
-- **Textos**: fuera «Built for the ILO» de todo el sitio; el panel se presenta como proyecto
-  independiente «que nació de un trabajo de consultoría sobre la informalidad en Argentina». El
-  CV ya no dice «Ongoing» en Comunidad (2021–25 y 2015–16).
-- **Líneas suaves** en todos los gráficos de líneas del panel (`spline`).
-- **Orden.** En el repo: `_pipeline\insumos\` (ignorado por git) con el informe de Costa Rica,
-  el `.bib` de ORCID y los manuales; fuera el CV repetido; los siete `redirect-*.md` en
-  `redirects\`. En `Investigacion`: fuentes complementarias a `datos\Costa_Rica\`, el proyecto de
-  Roxana Maurizio y lo viejo de la consultoría comprimidos (5,6 GB → 760 MB).
-- **El panel pasa a su propio proyecto de Claude**, con su `_pipeline\` en
-  `Investigacion\...\proyectos\mapa_informalidad\`. Guía para armarlo y para la tarea agendada:
-  `_pipeline\COMO_ARMAR_EL_PROYECTO.md` de esa carpeta. Desde ahí, este proyecto deja de tocar
-  datos del panel (ver D-24).
+> **Reglas que siguen valiendo:** el panel lo toca sólo Mapa de informalidad (D-01/D-24); las notas las genera cada proyecto (Bariloche: `notas/<nota>/codigo/al_sitio.py`), el formato de la sección es de este proyecto; desde la VM, `git push --no-verify`; el historial de corridas viejas (p. ej. corrida 8, 19/10) está en el Changelog.
 
 ---
 
 ## COLA DE TRABAJO
 
+- [x] 2026-11-28 (Mapa de informalidad, corrida agendada, tarde): Chile suma ingresos (promedio y mediana) y quintil de la CASEN en la serie anual, commit `c39a759`: `assets/data/informality/cl/` (con `quintil.csv` nuevo) y `paises.json` (`cl.sin_ingresos` false, `ingreso_def.cl`). Sin cambios en el HTML.
+- [x] 2026-11-28 (Mapa de informalidad, sesión con Matías): Chile con la serie larga de la CASEN 2000–2024 como medida principal anual (ENE oficial superpuesta), commit `a835147`: `assets/data/informality/cl/`, `paises.json` y el HTML del panel (series ralas con tramos rectos y puntos; `ultimo_anio_v` en el meta).
+- [x] 2026-11-27 (Mapa de informalidad, corrida agendada): «Comparar» del panel con selector de países (cinco al azar por defecto, selección en la URL con `paises=`; sesión con Matías del 26/11), commit `1d8d5b3`, sólo el HTML del panel.
+- [x] 2026-11-26 (Mapa de informalidad, corrida agendada): México suma 2026T3 (`a1b5410`; ENOE, valida con el INEGI) y Bolivia muestra la EH 2020–2021 como rombos de referencia (`d27430d`; `paises.json` y un bloque nuevo en el HTML del panel).
+- [x] 2026-11-24 (Mapa de informalidad, corrida agendada): publicados en el panel Colombia 2010– (`ba40d18`; también `_data/informality_countries.yml`), Brasil 2026T3 y Uruguay 2021 (`388aa3c`); el HTML del panel tiene un color por país, «Ocultar todos los países» y KPI ordenables por nombre y tasa total. Detalle: Changelog del Mapa.
+
 ### Nota de la reorganización del 2026-11-09 (sesión de Matías con Claude)
 - Desde hoy el panel de informalidad lo mantiene el proyecto **Mapa de informalidad** (`Investigacion/mercado_trabajo_latam/proyectos/mapa_informalidad/_pipeline/`, id `mapa_inf`), no «Encuestas LATAM» (que pasó a ser Bases LATAM y ya no toca el sitio). Sigue valiendo D-01: ese proyecto sólo toca `assets/data/informality/**` y el HTML del panel.
-- Sigue pendiente unir `Changelog.md` y `Changelog-MatiPC.md` (conflicto de OneDrive del 4–8/11).
+- Unir `Changelog.md` y `Changelog-MatiPC.md`: hecho (el contenido está en `Changelog.md`; la copia está borrada en la copia local, falta el commit; barrido 29/11).
 
 ### Pedidos de Matías (vía tracker) — van primero
 - [ ] **Pedido de Matías (2026-11-22, vía tracker de Bariloche en datos) — formato de TODAS las notas («News articles» / «Notas»)**: (1) la lista muestra cada nota con un resumen breve y el enlace al medio; (2) al tocar el título se abre la nota en el sitio y **arriba de todo** van dos botones: «Read the column in [medio]» / «Leer la columna en [medio]» y «Read the technical report behind the article» / «Leer el reporte técnico detrás de la nota»; (3) el botón para descargar el reporte aparece recién en la página del reporte, arriba de todo; (4) antes de publicar en inglés, revisar que la traducción no sea literal (que traslade los modismos argentinos y se lea como escrita en inglés). Aplica a «No llegar a fin de mes» y «Escuelas y demografía». Para Bariloche, el proyecto de notas deja todo listo con `notas/<nota>/codigo/al_sitio.py`; el formato de la sección es de este proyecto. Si los layouts `nota`/`reporte` necesitan campos nuevos en el front matter (p. ej. nombre y URL del medio), anotarlos en el LEEME del sitio para que Matías pueda actualizar las notas a mano y los scripts los completen. Texto literal en `_archivo/Comentarios_Matias.md` (22/11).
@@ -83,7 +68,7 @@ scroll.
 - [x] (Mapa de informalidad, 2026-11-17) Panel: suma Perú (ENAHO anual, commit `1f562df`); el HTML muestra años en los países anuales (`q` = 0). Sólo `assets/data/informality/pe/**`, `paises.json` y el HTML del panel.
 - [x] (Mapa de informalidad, 2026-11-20) Panel: suma Colombia (GEIH del DANE, 2022T1–2026T3; commits `8a01bc5` y `46217bd`). Sólo `assets/data/informality/co/**`, `paises.json` y `_data/informality_countries.yml`.
 - [x] (Mapa de informalidad, 2026-11-21) Panel: nota de qué incluye el ingreso de cada país (especie y autoconsumo o sólo monetario; commit `b61800d`). Sólo `paises.json` y el HTML del panel.
-- [ ] *(Avance 18–20/11, desde «Bariloche en datos»: nota v4.6 y páginas de reporte `es/notas/bariloche-escuelas-reporte.md` y `articles/bariloche-schools-report.md` ya están en el repo, sin commit ni push; falta revisar en la vista previa, sumar «Bariloche en datos» a `_data/projects_*.yml` y que Matías haga el push.)* Pedido de Matías (2026-11-13, comentario del ESTADO): Subir el reporte técnico «Escuelas y demografía» de Bariloche (castellano e inglés) desde Documents/Investigacion/Bariloche Data/notas/2026-10_escuelas-y-demografia/sitio/ siguiendo su LEEME.md (qué copiar y qué archivos de la v2 NO); sumar «Bariloche en datos» a _data/projects_es.yml y projects_en.yml. Sólo el reporte (la nota va a un diario, D-12 de Bariloche). No publicar sin el visto final de Matías si el LEEME lo pide. (Pedido desde Bariloche, 11/11; OK de Matías a la v3.1 el 10/11.)
+- [ ] *(29/11: nota, reportes y layouts subidos por Matías el 23/11, commit `b42800a` con push; **falta sólo** sumar «Bariloche en datos» a `_data/projects_*.yml`.)* *(Avance 18–20/11, desde «Bariloche en datos»: nota v4.6 y páginas de reporte `es/notas/bariloche-escuelas-reporte.md` y `articles/bariloche-schools-report.md` ya están en el repo, sin commit ni push; falta revisar en la vista previa, sumar «Bariloche en datos» a `_data/projects_*.yml` y que Matías haga el push.)* Pedido de Matías (2026-11-13, comentario del ESTADO): Subir el reporte técnico «Escuelas y demografía» de Bariloche (castellano e inglés) desde Documents/Investigacion/Bariloche Data/notas/2026-10_escuelas-y-demografia/sitio/ siguiendo su LEEME.md (qué copiar y qué archivos de la v2 NO); sumar «Bariloche en datos» a _data/projects_es.yml y projects_en.yml. Sólo el reporte (la nota va a un diario, D-12 de Bariloche). No publicar sin el visto final de Matías si el LEEME lo pide. (Pedido desde Bariloche, 11/11; OK de Matías a la v3.1 el 10/11.)
 - [x] 2026-11-19 (Mapa de informalidad): Uruguay con el criterio del puesto como medida principal y el no registro superpuesto (commit `4aa7370`; sólo `assets/data/informality/uy/` y `paises.json`).
 - [x] 2026-11-19 (Mapa de informalidad): el panel suma **Uruguay** (ECH anual del INE, 2006–2020 y 2022–2025; no registro a la seguridad social, 51/51 contrastes clave). Commit `ca022db` (`assets/data/informality/uy/`, `paises.json`, `_data/informality_countries.yml`); probado con Playwright en el sitio publicado, sin errores.
 - [x] 2026-11-18 (Mapa de informalidad): el panel suma **Bolivia** (ECE trimestral del INE, 2015T4–2026T1; 102/102 contrastes clave). Commit `5ade429` (`assets/data/informality/bo/`, `paises.json`, `_data/informality_countries.yml`). Nada que hacer en el sitio; la miniatura del panel (M2 del Mapa) sigue pendiente.
