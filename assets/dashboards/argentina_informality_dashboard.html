@@ -1278,9 +1278,11 @@ async function render(){
           if(ys.length){
             const nm = pr.nombre[lang], col = css("--ink-soft");
             if(pr.serie) traces.forEach(tr=>{ if(!tr.name) tr.name = pr.serie[lang]; });
+            const sv = pr.sin_validar || [], svTxt = lang==="es" ? " (sin validación oficial)" : " (not officially validated)";
             traces.push({type:"scatter", mode:"markers", x:ys, y:ys.map(y=>pr.valores[y]), name:nm,
+              customdata: ys.map(y=> sv.includes(String(y)) ? svTxt : ""),
               marker:{symbol:"diamond-open", size:11, color:col, line:{width:2, color:col}},
-              hovertemplate:`<b>${nm}</b><br>%{x}: %{y:.1f}<extra></extra>`});
+              hovertemplate:`<b>${nm}</b><br>%{x}: %{y:.1f}%{customdata}<extra></extra>`});
             const mn = $("#mainNote"); mn.textContent = (mn.hidden ? "" : mn.textContent + " ") + pr.nota[lang]; mn.hidden = false;
           }
         }
@@ -1944,7 +1946,10 @@ function redrawAll(){
 function yearsFor(m){
   const md = META[iso]; if(!md) return [2003];
   /* ultimo_anio_v (2026-11-28, Chile): last year with data for each measure, when the two end in different years */
-  const y0 = md.primer_anio[String(m)], y1 = (md.ultimo_anio_v && md.ultimo_anio_v[String(m)]) || md.ultimo_anio, out=[];
+  let y0 = md.primer_anio[String(m)]; const y1 = (md.ultimo_anio_v && md.ultimo_anio_v[String(m)]) || md.ultimo_anio, out=[];
+  /* puntos_ref before the first year (2026-11-30, Bolivia EH 2012-2015, Matias: series as long as possible) widen the year range */
+  const pr = C() && C().puntos_ref;
+  if(pr && pr.valores){ const k = Object.keys(pr.valores).map(Number).filter(Number.isFinite); if(k.length) y0 = Math.min(y0, ...k); }
   for(let y=y0;y<=y1;y++) out.push(y);
   return out;
 }
