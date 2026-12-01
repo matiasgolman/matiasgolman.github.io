@@ -1,11 +1,11 @@
 {
   "pais": "Costa Rica",
   "iso": "cr",
-  "generado": "2026-11-12 22:00:49",
+  "generado": "2026-12-01 09:05:29",
   "fuente_calculo": "Python (cubo_py/pais_desde_stata.py, sobre el cross_paneles.dta de Stata)",
   "ultimo_trimestre": {
     "y": 2026,
-    "q": 2
+    "q": 3
   },
   "inicio_oficial": {
     "y": 2010,
@@ -18,7 +18,7 @@
   },
   "base_deflactor": {
     "y": 2026,
-    "q": 2
+    "q": 3
   },
-  "validacion": "10 de 10 contrastes dentro de tolerancia, diferencia maxima 0.05 pp"
+  "validacion": "13 de 13 contrastes dentro de tolerancia, diferencia maxima 0.05 pp"
 }
