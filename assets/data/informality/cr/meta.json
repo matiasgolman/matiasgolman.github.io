@@ -1,7 +1,7 @@
 {
   "pais": "Costa Rica",
   "iso": "cr",
-  "generado": "2026-12-01 09:05:29",
+  "generado": "2026-12-01 17:15:17",
   "fuente_calculo": "Python (cubo_py/pais_desde_stata.py, sobre el cross_paneles.dta de Stata)",
   "ultimo_trimestre": {
     "y": 2026,
