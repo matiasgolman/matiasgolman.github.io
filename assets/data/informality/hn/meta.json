@@ -1,0 +1,29 @@
+{
+  "pais": "Honduras",
+  "iso": "hn",
+  "frecuencia": "anual",
+  "generado": "2026-12-01 04:31:29",
+  "fuente_calculo": "Python (cubo_py/pais_honduras.py)",
+  "ultimo_trimestre": {
+    "y": 2025,
+    "q": 0
+  },
+  "inicio_oficial": {
+    "y": 2021,
+    "q": 0
+  },
+  "cubo_anual": "EPHPM anual del INE (una ronda por anio); sin serie trimestral",
+  "validacion_oficial": false,
+  "ultimo_anio": 2025,
+  "primer_anio": {
+    "1": 2021,
+    "2": 2021
+  },
+  "ultimo_anio_oficial": 2025,
+  "base_deflactor": {
+    "y": 2025,
+    "q": 0
+  },
+  "base_deflactor_texto": "2025-07",
+  "validacion": "Sin validacion oficial de la informalidad (el INE de Honduras no la publica; DM-18). Las armonizadas reproducen lo que publica el INE: 54 de 54 cifras (ocupados total, sexo y dominio; TP; TD; asalariados), y el cubo devuelve las tasas de las armonizadas (15 de 15)"
+}

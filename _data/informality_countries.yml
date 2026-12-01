@@ -68,6 +68,12 @@
 - iso: gt
   name_en: "Guatemala"
   name_es: "Guatemala"
-  since: 2025
+  since: 2013
   source_en: "the Continuous National Employment and Income Survey (ENEIC) of Guatemala's INE"
   source_es: "la Encuesta Nacional de Empleo e Ingresos Continua (ENEIC) del INE de Guatemala"
+- iso: hn
+  name_en: "Honduras"
+  name_es: "Honduras"
+  since: 2021
+  source_en: "the Permanent Multi-Purpose Household Survey (EPHPM) of Honduras's INE"
+  source_es: "la Encuesta Permanente de Hogares de Propósitos Múltiples (EPHPM) del INE de Honduras"
