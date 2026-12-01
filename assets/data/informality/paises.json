@@ -2142,24 +2142,38 @@
       },
       "puntos_ref": {
         "valores": {
+          "2005": 82.8,
+          "2006": 81.4,
+          "2007": 80.7,
+          "2008": 79.9,
+          "2009": 82.5,
+          "2010": 82.4,
+          "2011": 83.2,
           "2018": 83.9,
           "2019": 82.9
         },
         "sin_validar": [
+          "2005",
+          "2006",
+          "2007",
+          "2008",
+          "2009",
+          "2010",
+          "2011",
           "2018",
           "2019"
         ],
         "nombre": {
-          "es": "EPHPM 2018–2019, cuestionario anterior: referencia",
-          "en": "EPHPM 2018–2019, earlier questionnaire: reference"
+          "es": "EPHPM 2005–2011 y 2018–2019, cuestionarios anteriores: referencia",
+          "en": "EPHPM 2005–2011 and 2018–2019, earlier questionnaires: reference"
         },
         "serie": {
           "es": "EPHPM 2021– (aguinaldo o décimo cuarto)",
           "en": "EPHPM 2021– (13th or 14th month pay)"
         },
         "nota": {
-          "es": "Rombos: 2018 y 2019, misma encuesta del INE (EPHPM) con el cuestionario anterior, SIN validación oficial (el INE no publica tasa de informalidad; la base sí reproduce sus ocupados y su desocupación). Para los asalariados la regla es otra (formal = cubierto por el IHSS, el RAP o un instituto de previsión público), porque en 2018 no se pregunta por aguinaldo ni décimo cuarto. No se unen a la línea porque buena parte del salto hasta 2021 viene del cuestionario (el sector de unidades de hasta 10 personas, medido igual, casi no cambia, 77,1 y 75,3 % en 2018–2019 y 75,6 % en 2021). Sólo para el total nacional. No hay base de 2020.",
-          "en": "Diamonds: 2018 and 2019, same INE survey (EPHPM) with the earlier questionnaire, NOT officially validated (INE publishes no informality rate; the data do reproduce its employment and unemployment). A different rule for employees: formal = covered by IHSS, RAP or a public pension institute (2018 does not ask about the 13th or 14th month pay). That is why they are not joined to the line: much of the gap to 2021 comes from the questionnaire (the share in units of up to 10 people, measured the same way, barely moves: 77.1 and 75.3% in 2018–2019, 75.6% in 2021). National total only. There is no 2020 microdata file."
+          "es": "Rombos: 2005–2011 y 2018–2019, misma encuesta del INE (EPHPM) con cuestionarios anteriores, SIN validación oficial (el INE no publica tasa de informalidad; las bases sí reproducen sus ocupados y su desocupación). Para los asalariados la regla es otra (formal = cotiza al IHSS, al RAP o a un instituto de previsión público), porque antes de 2021 no se pregunta igual por aguinaldo ni décimo cuarto. No se unen a la línea porque buena parte del salto hasta 2021 viene del cuestionario: el sector de unidades de hasta 10 personas, medido casi igual, se mueve poco (73–78 % en 2005–2019 y 75,6 % en 2021). Sólo para el total nacional. 2001–2004 no preguntan por la seguridad social; no hay bases de 2012–2017 ni de 2020.",
+          "en": "Diamonds: 2005–2011 and 2018–2019, same INE survey (EPHPM) with earlier questionnaires, NOT officially validated (INE publishes no informality rate; the data do reproduce its employment and unemployment). A different rule for employees: formal = contributes to IHSS, RAP or a public pension institute, because before 2021 the 13th and 14th month pay are not asked the same way. They are not joined to the line because much of the gap to 2021 comes from the questionnaire: the share in units of up to 10 people, measured almost the same way, moves little (73–78% in 2005–2019, 75.6% in 2021). National total only. 2001–2004 do not ask about social security; there are no microdata for 2012–2017 or 2020."
         }
       }
     }
