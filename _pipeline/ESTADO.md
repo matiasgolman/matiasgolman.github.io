@@ -51,6 +51,8 @@ scroll.
 
 ## COLA DE TRABAJO
 
+- [x] 2026-12-01 (Mapa de informalidad, corrida agendada, madrugada): **Honduras** se suma al panel (EPHPM anual del INE 2021–2025, empleo informal por puesto «sin validación oficial» porque el INE no publica tasa), commit `f2d2227`: `assets/data/informality/hn/` (con `departamentos.geo.json`), `paises.json` y `_data/informality_countries.yml` (que de paso corrige `since` de Guatemala a 2013). 13 países.
+- [x] 2026-11-30 (Mapa de informalidad, corrida agendada, noche): Guatemala suma la ENEI 2013–2021 como serie larga anual (quiebre declarado frente a la ENEIC), commit `536a78e`: `assets/data/informality/gt/` y `paises.json`; con el mismo push subió Bolivia EH 2012–2015 (`946ae8a`). Push desde la VM con `--no-verify` y cabecera (TRAMPAS).
 - [x] 2026-11-28 (Mapa de informalidad, corrida agendada, tarde): Chile suma ingresos (promedio y mediana) y quintil de la CASEN en la serie anual, commit `c39a759`: `assets/data/informality/cl/` (con `quintil.csv` nuevo) y `paises.json` (`cl.sin_ingresos` false, `ingreso_def.cl`). Sin cambios en el HTML.
 - [x] 2026-11-28 (Mapa de informalidad, sesión con Matías): Chile con la serie larga de la CASEN 2000–2024 como medida principal anual (ENE oficial superpuesta), commit `a835147`: `assets/data/informality/cl/`, `paises.json` y el HTML del panel (series ralas con tramos rectos y puntos; `ultimo_anio_v` en el meta).
 - [x] 2026-11-27 (Mapa de informalidad, corrida agendada): «Comparar» del panel con selector de países (cinco al azar por defecto, selección en la URL con `paises=`; sesión con Matías del 26/11), commit `1d8d5b3`, sólo el HTML del panel.
