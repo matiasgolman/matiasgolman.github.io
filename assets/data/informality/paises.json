@@ -2139,6 +2139,28 @@
           "es": "la Encuesta Permanente de Hogares de Propósitos Múltiples (EPHPM) del INE de Honduras",
           "en": "the Permanent Multi-Purpose Household Survey (EPHPM) of Honduras's INE"
         }
+      },
+      "puntos_ref": {
+        "valores": {
+          "2018": 83.9,
+          "2019": 82.9
+        },
+        "sin_validar": [
+          "2018",
+          "2019"
+        ],
+        "nombre": {
+          "es": "EPHPM 2018–2019, cuestionario anterior: referencia",
+          "en": "EPHPM 2018–2019, earlier questionnaire: reference"
+        },
+        "serie": {
+          "es": "EPHPM 2021– (aguinaldo o décimo cuarto)",
+          "en": "EPHPM 2021– (13th or 14th month pay)"
+        },
+        "nota": {
+          "es": "Rombos: 2018 y 2019, misma encuesta del INE (EPHPM) con el cuestionario anterior, SIN validación oficial (el INE no publica tasa de informalidad; la base sí reproduce sus ocupados y su desocupación). Para los asalariados la regla es otra (formal = cubierto por el IHSS, el RAP o un instituto de previsión público), porque en 2018 no se pregunta por aguinaldo ni décimo cuarto. No se unen a la línea porque buena parte del salto hasta 2021 viene del cuestionario (el sector de unidades de hasta 10 personas, medido igual, casi no cambia, 77,1 y 75,3 % en 2018–2019 y 75,6 % en 2021). Sólo para el total nacional. No hay base de 2020.",
+          "en": "Diamonds: 2018 and 2019, same INE survey (EPHPM) with the earlier questionnaire, NOT officially validated (INE publishes no informality rate; the data do reproduce its employment and unemployment). A different rule for employees: formal = covered by IHSS, RAP or a public pension institute (2018 does not ask about the 13th or 14th month pay). That is why they are not joined to the line: much of the gap to 2021 comes from the questionnaire (the share in units of up to 10 people, measured the same way, barely moves: 77.1 and 75.3% in 2018–2019, 75.6% in 2021). National total only. There is no 2020 microdata file."
+        }
       }
     }
   },
