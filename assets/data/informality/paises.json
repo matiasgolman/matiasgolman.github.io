@@ -1489,6 +1489,10 @@
       },
       "puntos_ref": {
         "valores": {
+          "2007": 84.5,
+          "2008": 85.9,
+          "2009": 85.0,
+          "2011": 82.5,
           "2012": 82.0,
           "2014": 83.2,
           "2015": 82.5,
@@ -1496,6 +1500,10 @@
           "2021": 83.1
         },
         "sin_validar": [
+          "2007",
+          "2008",
+          "2009",
+          "2011",
           "2012",
           "2014",
           "2015"
@@ -1509,8 +1517,8 @@
           "en": "ECE (annual average)"
         },
         "nota": {
-          "es": "Rombos: 2020 y 2021 de la Encuesta de Hogares anual del INE (otra encuesta; en esos años la ECE no es comparable). Reproducen la tasa de la EH que publica el INE (±0,2 pp), que suele quedar 2–3 pp por debajo de la ECE: sirven de referencia, no se unen a la serie. Sólo para el total nacional. 2012, 2014 y 2015: misma encuesta y misma regla (asalariado formal = afiliado a una AFP; independiente formal = unidad de más de 5 personas), pero SIN validación oficial: el INE no publica la tasa de la EH antes de 2016. Con esa regla la EH queda a ±0,3 pp del INE en 2016–2025 (salvo 2018: +0,9). Sesgo posible: la pregunta de afiliación cambió de redacción entre años; 2013 se omite porque la afiliación de los asalariados salta 7 pp y vuelve al año siguiente.",
-          "en": "Diamonds: 2020 and 2021 from INE's annual Household Survey (a different survey; the ECE is not comparable in those years). They reproduce INE's published EH rate (±0.2 pp), which usually sits 2–3 pp below the ECE: a reference, not joined to the series. National total only. 2012, 2014 and 2015: same survey and rule (employee formal = affiliated to a pension fund; self-employed formal = unit of more than 5 people) but NOT officially validated: INE does not publish the EH rate before 2016. With this rule the EH is within ±0.3 pp of INE in 2016–2025 (except 2018: +0.9). Possible bias: the affiliation question changed wording across years; 2013 is omitted because employees' affiliation jumps 7 pp and reverts the next year."
+          "es": "Rombos: 2020 y 2021 de la Encuesta de Hogares anual del INE (otra encuesta; en esos años la ECE no es comparable). Reproducen la tasa de la EH que publica el INE (±0,2 pp), que suele quedar 2–3 pp por debajo de la ECE: sirven de referencia, no se unen a la serie. Sólo para el total nacional. 2007, 2008, 2009, 2011, 2012, 2014 y 2015: misma encuesta y misma regla (asalariado formal = afiliado a una AFP; independiente formal = unidad de más de 5 personas), pero SIN validación oficial: el INE no publica la tasa de la EH antes de 2016. Con esa regla la EH queda a ±0,3 pp del INE en 2016–2025 (salvo 2018: +0,9). Sesgo posible: la pregunta de afiliación cambió de redacción entre años; 2013 se omite porque la afiliación de los asalariados salta 7 pp y vuelve al año siguiente. Para 2007–2011 las bases reproducen la desocupación abierta del INE (±0,1 pp). 2005 no pregunta afiliación a los ocupados, 2006 no la preguntó a la mayoría de los asalariados rurales y en 2010 no hubo encuesta.",
+          "en": "Diamonds: 2020 and 2021 from INE's annual Household Survey (a different survey; the ECE is not comparable in those years). They reproduce INE's published EH rate (±0.2 pp), which usually sits 2–3 pp below the ECE: a reference, not joined to the series. National total only. 2007, 2008, 2009, 2011, 2012, 2014 and 2015: same survey and rule (employee formal = affiliated to a pension fund; self-employed formal = unit of more than 5 people) but NOT officially validated: INE does not publish the EH rate before 2016. With this rule the EH is within ±0.3 pp of INE in 2016–2025 (except 2018: +0.9). Possible bias: the affiliation question changed wording across years; 2013 is omitted because employees' affiliation jumps 7 pp and reverts the next year. For 2007–2011 the microdata reproduce INE's open unemployment rate (±0.1 pp). 2005 does not ask workers about affiliation, 2006 skipped it for most rural employees, and there was no survey in 2010."
         }
       }
     },
