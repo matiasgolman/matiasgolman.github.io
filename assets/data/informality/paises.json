@@ -1026,6 +1026,58 @@
       "cobertura": {
         "es": "Nacional, sin Boquerón ni Alto Paraguay",
         "en": "National, excluding Boquerón and Alto Paraguay"
+      },
+      "puntos_ref": {
+        "valores": {
+          "1999": 86.0,
+          "2000": 85.8,
+          "2002": 86.5,
+          "2003": 86.8,
+          "2004": 88.3,
+          "2005": 84.6,
+          "2006": 86.3,
+          "2007": 84.0,
+          "2008": 82.2,
+          "2009": 82.2,
+          "2010": 81.0,
+          "2011": 79.8,
+          "2012": 79.1,
+          "2013": 77.1,
+          "2014": 76.6,
+          "2015": 76.7,
+          "2016": 77.4
+        },
+        "sin_validar": [
+          "1999",
+          "2000",
+          "2002",
+          "2003",
+          "2004",
+          "2005",
+          "2006",
+          "2007",
+          "2008",
+          "2009",
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016"
+        ],
+        "nombre": {
+          "es": "EPH anual, regla aproximada: referencia",
+          "en": "Annual EPH, approximate rule: reference"
+        },
+        "serie": {
+          "es": "Todas las ramas (regla del INE)",
+          "en": "All industries (INE rule)"
+        },
+        "nota": {
+          "es": "Rombos: la EPH anual del INE (serie comparable, factores de 2025) con una regla aproximada, porque antes de 2008 la encuesta no pregunta si el negocio tiene RUC y, hasta 2006, pregunta si el asalariado está asociado a algún sistema de jubilación y no si aporta por ese trabajo. Regla: asalariados formales si están asociados a una caja de jubilación (desde 2007, si aportan); patrones y cuenta propia formales si la unidad tiene más de 5 personas; familiares no remunerados, informales. SIN validación oficial: no hay tasa publicada antes de 2008. En 2008–2016, donde existen las dos reglas, los rombos quedan entre 5 y 7 puntos por arriba de la línea: ese es el sesgo de la regla aproximada (cuenta como informales a los cuenta propia con RUC en unidades chicas). Los rombos no se unen a la línea. 1997/98 queda fuera (faltan datos en más de un tercio de los independientes); la EIH 2000/01 se muestra en 2000.",
+          "en": "Diamonds: INE's annual EPH (comparable series, 2025 weights) with an approximate rule, because before 2008 the survey does not ask whether the business is registered for tax (RUC) and, up to 2006, asks employees whether they belong to any pension scheme rather than whether they contribute through that job. Rule: employees formal if they belong to a pension fund (from 2007, if they contribute); employers and own-account workers formal if the unit has more than 5 people; contributing family workers, informal. NOT officially validated: no published rate exists before 2008. In 2008–2016, where both rules exist, the diamonds sit 5 to 7 points above the line: that is the bias of the approximate rule (it counts registered own-account workers in small units as informal). The diamonds are not joined to the line. 1997/98 is left out (data missing for over a third of the self-employed); the 2000/01 survey is shown in 2000."
+        }
       }
     },
     "cl": {
