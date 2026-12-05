@@ -13,7 +13,8 @@
     "uy",
     "co",
     "gt",
-    "hn"
+    "hn",
+    "sv"
   ],
   "paises": {
     "ar": {
@@ -2236,11 +2237,170 @@
           "en": "Diamonds: 2005–2011 and 2018–2019, same INE survey (EPHPM) with earlier questionnaires, NOT officially validated (INE publishes no informality rate; the data do reproduce its employment and unemployment). A different rule for employees: formal = contributes to IHSS, RAP or a public pension institute, because before 2021 the 13th and 14th month pay are not asked the same way. They are not joined to the line because much of the gap to 2021 comes from the questionnaire: the share in units of up to 10 people, measured almost the same way, moves little (73–78% in 2005–2019, 75.6% in 2021). National total only. 2001–2004 do not ask about social security; there are no microdata for 2012–2017 or 2020."
         }
       }
+    },
+    "sv": {
+      "nombre": {
+        "es": "El Salvador",
+        "en": "El Salvador"
+      },
+      "geo": "departamentos.geo.json",
+      "geo_alto": false,
+      "cobertura": {
+        "es": "Nacional (datos anuales; la tasa oficial es sólo urbana)",
+        "en": "National (annual data; the official rate is urban only)"
+      },
+      "v_iguales": false,
+      "area": true,
+      "meas_main": 2,
+      "moneda": {
+        "es": "dólares",
+        "en": "US dollars"
+      },
+      "labels": {
+        "r": {
+          "es": {
+            "1": "Occidental",
+            "2": "Central I",
+            "3": "Central II",
+            "4": "Oriental",
+            "5": "Área metropolitana de San Salvador",
+            "99": "Todas"
+          },
+          "en": {
+            "1": "Western",
+            "2": "Central I",
+            "3": "Central II",
+            "4": "Eastern",
+            "5": "San Salvador metropolitan area",
+            "99": "All"
+          }
+        },
+        "p": {
+          "es": {
+            "1": "Ahuachapán",
+            "2": "Santa Ana",
+            "3": "Sonsonate",
+            "4": "Chalatenango",
+            "5": "La Libertad",
+            "6": "San Salvador",
+            "7": "Cuscatlán",
+            "8": "La Paz",
+            "9": "Cabañas",
+            "10": "San Vicente",
+            "11": "Usulután",
+            "12": "San Miguel",
+            "13": "Morazán",
+            "14": "La Unión",
+            "99": "Todos"
+          },
+          "en": {
+            "1": "Ahuachapán",
+            "2": "Santa Ana",
+            "3": "Sonsonate",
+            "4": "Chalatenango",
+            "5": "La Libertad",
+            "6": "San Salvador",
+            "7": "Cuscatlán",
+            "8": "La Paz",
+            "9": "Cabañas",
+            "10": "San Vicente",
+            "11": "Usulután",
+            "12": "San Miguel",
+            "13": "Morazán",
+            "14": "La Unión",
+            "99": "All"
+          }
+        },
+        "s": {
+          "es": {
+            "1": "Hasta 5 personas",
+            "2": "De 6 a 50",
+            "3": "51 o más",
+            "99": "Todos"
+          },
+          "en": {
+            "1": "Up to 5 people",
+            "2": "6 to 50",
+            "3": "51 or more",
+            "99": "All"
+          }
+        }
+      },
+      "textos": {
+        "subtitle": {
+          "es": "BCR · Encuesta de Hogares de Propósitos Múltiples (EHPM), anual",
+          "en": "BCR · Multi-Purpose Household Survey (EHPM), annual"
+        },
+        "meas_1": {
+          "es": "Tasa de informalidad (BCR, oficial: sector informal urbano)",
+          "en": "Informality rate (BCR, official: urban informal sector)"
+        },
+        "meas_2": {
+          "es": "Empleo informal por puesto (ISSS o AFP)",
+          "en": "Job-based informal employment (ISSS or pension fund)"
+        },
+        "overlay_name": {
+          "es": "oficial del BCR",
+          "en": "BCR official"
+        },
+        "overlay_note": {
+          "es": "Línea punteada: la tasa de informalidad oficial del BCR, que mide el sector informal y sólo en el área urbana (ocupados urbanos sin servicio doméstico), según el tamaño del establecimiento y la ocupación. La línea llena es el empleo informal por puesto en todo el país. En el área urbana, la medida por puesto queda entre 12 y 19 puntos arriba de la oficial, sobre todo por los asalariados de establecimientos medianos y grandes que no cotizan.",
+          "en": "Dotted line: BCR's official informality rate, which measures the informal sector and only in urban areas (urban employed excluding domestic workers), by establishment size and occupation. The solid line is job-based informal employment for the whole country. In urban areas the job-based measure is 12 to 19 points above the official rate, mostly because of employees of medium and large establishments who do not contribute to social security."
+        },
+        "over_on": {
+          "es": "Superponer la oficial del BCR",
+          "en": "Overlay BCR official"
+        },
+        "over_off": {
+          "es": "Quitar la oficial del BCR",
+          "en": "Remove BCR official"
+        },
+        "kpi_meth": {
+          "es": "Empleo informal con el criterio del puesto de trabajo, como en los demás países: asalariados y trabajadores domésticos que no cotizan al ISSS ni a una AFP (ni a los regímenes propios de la Fuerza Armada, el magisterio o el INPEP), patronos y cuenta propia de negocios sin registro en impuestos ni contabilidad completa, y familiares no remunerados. Es una construcción del panel para todo el país. La tasa oficial del BCR, de sector informal y sólo urbana, va superpuesta y el panel la reproduce exactamente.",
+          "en": "Job-based informal employment, as in the other countries: employees and domestic workers who do not contribute to the ISSS or to a pension fund (or to the armed forces, teachers' or INPEP schemes), employers and own-account workers in businesses not registered for taxes and without full accounts, and unpaid family workers. It is built by the dashboard for the whole country. BCR's official rate, which covers the urban informal sector only, is overlaid and reproduced exactly."
+        },
+        "geo_meth": {
+          "es": "Empleo informal por puesto, anual · ",
+          "en": "Job-based informal employment, annual · "
+        },
+        "chart_meth": {
+          "es": "Empleo informal por puesto (2018–2025)",
+          "en": "Job-based informal employment (2018–2025)"
+        },
+        "map_title": {
+          "es": "Por departamento",
+          "en": "By department"
+        },
+        "region": {
+          "es": "Región",
+          "en": "Region"
+        },
+        "provincia": {
+          "es": "Departamento",
+          "en": "Department"
+        },
+        "income_axis": {
+          "es": "Ingreso mensual (dólares constantes)",
+          "en": "Monthly income (constant US dollars)"
+        },
+        "informality_definition": {
+          "es": "El Banco Central de Reserva (BCR) publica una <strong>tasa de informalidad urbana</strong> con una regla de <strong>sector</strong>: entre los ocupados urbanos de 16 años y más, sin el servicio doméstico, son informales los asalariados de establecimientos de hasta 4 personas (salvo el sector público) y los patronos, cuenta propia y familiares de esas unidades; entre los patronos y cuenta propia, algunas ocupaciones profesionales y técnicas cuentan como formales. El panel usa la clasificación que trae la propia base del BCR y reproduce su tasa exactamente: total y por sexo en 2018–2020, 2022, 2023 y 2025, y por grupos de edad en 2018–2020 (54 de 54 cifras). En 2021 y 2024 el BCR no publicó la tasa; el panel la muestra igual, con la misma clasificación de la base.<br><br>Para comparar con los demás países, la medida principal es el <strong>empleo informal por puesto</strong> (CIET 17), en todo el país: un <strong>asalariado</strong> o <strong>trabajador doméstico</strong> es formal si <strong>cotiza al ISSS o a una AFP</strong> (o está en los regímenes de la Fuerza Armada, el magisterio o el INPEP); los <strong>patronos y cuenta propia</strong> son formales si el negocio está <strong>registrado en impuestos</strong> o lleva <strong>contabilidad completa</strong>; los <strong>familiares no remunerados</strong> son informales. Es una decisión del panel, no una cifra del BCR. Contar como formales también a los asalariados afiliados que no cotizan bajaría la tasa unos 4 puntos (2023).",
+          "en": "The Central Reserve Bank (BCR) publishes an <strong>urban informality rate</strong> with a <strong>sector</strong> rule: among urban employed people aged 16 and over, excluding domestic workers, employees of establishments with up to 4 people (except the public sector) and the employers, own-account and family workers of those units are informal; among employers and own-account workers, some professional and technical occupations count as formal. The dashboard uses the classification included in BCR's own microdata and reproduces its rate exactly: total and by sex in 2018–2020, 2022, 2023 and 2025, and by age group in 2018–2020 (54 of 54 figures). BCR did not publish the rate in 2021 and 2024; the dashboard shows it anyway, with the same classification from the microdata.<br><br>For comparison with the other countries, the main measure is <strong>job-based informal employment</strong> (ICLS 17), for the whole country: an <strong>employee</strong> or <strong>domestic worker</strong> is formal if <strong>contributing to the ISSS or to a pension fund (AFP)</strong> (or covered by the armed forces, teachers' or INPEP schemes); <strong>employers and own-account workers</strong> are formal if the business is <strong>registered for taxes</strong> or keeps <strong>full accounts</strong>; <strong>unpaid family workers</strong> are informal. This is the dashboard's choice, not a BCR figure. Counting as formal the employees who are enrolled but not contributing would lower the rate by about 4 points (2023)."
+        },
+        "availability_body": {
+          "es": "La EHPM es una encuesta <strong>anual</strong>, así que en El Salvador todo el panel, incluidos los indicadores principales, es anual, de 2018 a 2025. Es nacional; el universo son los ocupados de <strong>16 años y más</strong>, el mismo que usa el BCR. La tasa oficial sólo existe para el área urbana, así que en los cortes rurales queda vacía. La región es la del BCR (occidental, central I, central II, oriental y área metropolitana de San Salvador). La base pública de <strong>2020</strong> no trae el departamento y tiene la mitad de la muestra habitual (pandemia): ese año el mapa queda vacío. La muestra no está pensada para cada departamento: el mapa es orientativo. La <strong>educación</strong> se aproxima por los grados aprobados, porque la base no trae el título; el <strong>tamaño</strong> corta en 5 y 50 personas; las <strong>horas</strong> son las efectivas de la semana anterior en la ocupación principal; el <strong>quintil</strong> es de ingreso <strong>laboral</strong> per cápita del hogar. Los <strong>ingresos</strong> son el ingreso mensual por trabajo que calcula el BCR, en <strong>dólares constantes</strong> de diciembre de 2025 (IPC de El Salvador, con el mes de la entrevista). Las encuestas de 2010–2017 quedan para más adelante. Celdas con menos de 30 observaciones: imprecisas; con menos de 10: no se muestran.",
+          "en": "The EHPM is an <strong>annual</strong> survey, so for El Salvador the whole dashboard, headline indicators included, is annual, from 2018 to 2025. It is national; the universe is employed people aged <strong>16 and over</strong>, as used by BCR. The official rate exists only for urban areas, so it is empty in rural breakdowns. Region follows BCR (western, central I, central II, eastern and the San Salvador metropolitan area). The <strong>2020</strong> public microdata lack the department and have half the usual sample (pandemic): the map is empty that year. The sample is not designed for each department: the map is indicative. <strong>Education</strong> is approximated by grades completed, because the microdata lack the degree; firm <strong>size</strong> breaks at 5 and 50 people; <strong>hours</strong> are those actually worked in the previous week in the main job; the <strong>quintile</strong> is of household per-capita <strong>labour</strong> income. <strong>Incomes</strong> are BCR's monthly labour income, in <strong>constant US dollars</strong> of December 2025 (El Salvador CPI, with each interview's month). The 2010–2017 surveys will be added later. Cells with fewer than 30 observations are flagged as imprecise and those with fewer than 10 are not shown."
+        },
+        "fuente": {
+          "es": "la Encuesta de Hogares de Propósitos Múltiples (EHPM) del BCR de El Salvador",
+          "en": "the Multi-Purpose Household Survey (EHPM) of El Salvador's BCR"
+        }
+      }
     }
   },
   "comparabilidad": {
-    "es": "Todos los países se muestran con empleo informal según el criterio del puesto de trabajo. En Argentina, Costa Rica, México, Brasil y Chile los indicadores principales usan la medida oficial de su instituto. En Paraguay usan la regla del INE con el agro incluido: el INE publica sólo la tasa no agropecuaria, que deja afuera a los ocupados más informales y queda como superposición. En Ecuador, el INEC sólo publica el empleo en el sector informal (la unidad productiva, no el puesto), así que el panel muestra el empleo informal que estima con las preguntas de la ENEMDU y deja la medida oficial como superposición. Cada encuesta cubre una población distinta, indicada junto a los indicadores de cada país: la EPH de Argentina cubre 31 aglomerados urbanos y las demás son nacionales (la de Paraguay no llega a Boquerón ni a Alto Paraguay; Brasil cuenta a los ocupados desde los 14 años). Como la informalidad rural es más alta que la urbana, comparar el nivel de Argentina con el nacional de los otros países exagera la distancia: en la comparación, la opción «Sólo urbano» deja a los demás países en su área urbana, lo más parecido a la encuesta argentina que permiten los datos (cada instituto define «urbano» a su manera). Para comparar tendencias se usa la serie más larga de cada país con el criterio del puesto (en Argentina, la serie larga, que queda unos 3 puntos por encima de la oficial; en Brasil, la que usa los aportes a la previsión, entre 1 y 3 puntos por debajo; en Ecuador, el empleo informal que arma el panel; en Paraguay, la regla del INE con el agro incluido). El tamaño del establecimiento y el quintil no se definen igual en las encuestas. Los ingresos están en monedas distintas: se comparan como índice del ingreso real (2016 = 100), que muestra cuánto creció cada uno. Chile usa, en la serie anual, el empleo informal por puesto de la CASEN (2000–2024, cada 2 o 3 años) y, en los trimestres, la tasa oficial del INE (desde el 3.er trimestre de 2017); su encuesta no releva ingresos, así que Chile no entra en las comparaciones de ingreso. Perú usa la ENAHO, una encuesta anual: sus valores son anuales también en los indicadores principales, y su serie es la regla del INEI reproducida (coincide con la oficial a una décima entre 2007 y 2023 y sigue en 2024 y 2025); sus ingresos incluyen el pago en especie y el autoconsumo. Bolivia usa la ECE del INE con la tasa de ocupación informal que el INE fijó en 2026, reproducida de la encuesta; no tiene datos comparables entre el 2.º trimestre de 2020 y el 4.º de 2021, y su quintil es de ingreso laboral. Uruguay usa la ECH anual del INE con el criterio del puesto (la regla que el INE aplica desde 2022, extendida a 2006–2025); su medida habitual, el no registro a la seguridad social, va como línea superpuesta; 2021 combina el panel telefónico y la implantación nueva. Colombia usa la GEIH del DANE con la ocupación informal oficial (CIET 17, desde 2022), calculada con el código del DANE, y antes, desde 2010, la regla del puesto con el cuestionario anterior (quiebre en 2022); su tamaño de empresa corta en 50 personas, su quintil es de ingreso laboral y sus ingresos no incluyen especie. Guatemala usa la ENEI (2013–2021) y la ENEIC (desde el 4.º trimestre de 2024) del INE, con quiebre entre ambas, con el empleo informal por puesto (afiliación al IGSS) como medida principal y la tasa oficial del INE, que es de sector, superpuesta; no tiene mapa (la base no trae el departamento) y sus ingresos incluyen especie (en la ENEIC). Honduras usa la EPHPM del INE, una encuesta anual (2021–2025), con el empleo informal por puesto construido por el panel y sin validación oficial, porque el INE no publica una tasa de informalidad (asalariados según el derecho a aguinaldo o décimo cuarto, independientes según el tamaño de la unidad); su tamaño de empresa corta en 10 personas y su quintil es de ingreso laboral.",
-    "en": "All countries are shown with informal employment under the job-based criterion. In Argentina, Costa Rica, Mexico, Brazil and Chile the headline indicators use the statistics office's official measure. In Paraguay they use INE's rule with agriculture included: INE only publishes the non-agricultural rate, which leaves out the most informal workers and is kept as an overlay. In Ecuador, INEC only publishes employment in the informal sector (the production unit, not the job), so the dashboard shows the informal employment it estimates from ENEMDU's questions and keeps the official measure as an overlay. Each survey covers a different population, shown next to each country's indicators: Argentina's EPH covers 31 urban agglomerations and the others are national (Paraguay's does not reach Boquerón or Alto Paraguay; Brazil counts the employed from age 14). Since rural informality is higher than urban informality, comparing Argentina's level with the other countries' national levels overstates the gap: in the comparison, the «Urban only» option keeps the other countries to their urban areas, the closest the data allow to Argentina's survey (each statistics office defines «urban» in its own way). To compare trends, the longest job-based series for each country is used (for Argentina, the long series, about 3 points above the official one; for Brazil, the one based on social-security contributions, 1 to 3 points below; for Ecuador, the informal employment built by the dashboard; for Paraguay, INE's rule with agriculture included). Establishment size and income quintile are not defined the same way across surveys. Incomes are in different currencies: they are compared as an index of real income (2016 = 100), which shows how much each grew. Chile uses, in the annual series, job-based informal employment from CASEN (2000–2024, every 2–3 years) and, for quarters, INE's official rate (from Q3 2017); its survey collects no income, so Chile is left out of the income comparisons. Peru uses the ENAHO, an annual survey: its values are annual in the headline indicators too, and its series is INEI's rule reproduced (it matches the official rate to within a tenth over 2007–2023 and continues in 2024 and 2025); its incomes include payment in kind and own consumption. Bolivia uses INE's ECE with the informal employment rate INE set in 2026, reproduced from the survey; it has no comparable data from Q2 2020 to Q4 2021, and its quintile is of labour income. Uruguay uses INE's annual ECH under the job-based criterion (the rule INE applies since 2022, extended to 2006–2025); its usual measure, non-registration with social security, is the overlay line; 2021 combines half a year of the telephone panel and half a year of the new baseline. Colombia uses DANE's GEIH with the official informal employment measure (ICLS 17, since 2022), computed with DANE's code, and before that, from 2010, the job-based rule on the previous questionnaire (break in 2022); its firm size breaks at 50 people, its quintile is of labour income and its incomes exclude in-kind payments. Guatemala uses INE's ENEI (2013–2021) and ENEIC (since Q4 2024), with a break between them, with job-based informal employment (IGSS affiliation) as the main measure and INE's official rate, which is sector-based, overlaid; it has no map (the microdata lack the department) and its incomes include in-kind payments (ENEIC). Honduras uses INE's EPHPM, an annual survey (2021–2025), with job-based informal employment built by the dashboard and no official benchmark, because INE does not publish an informality rate (employees by entitlement to the thirteenth or fourteenth-month bonus, self-employed by unit size); its firm size breaks at 10 people and its quintile is of labour income."
+    "es": "Todos los países se muestran con empleo informal según el criterio del puesto de trabajo. En Argentina, Costa Rica, México, Brasil y Chile los indicadores principales usan la medida oficial de su instituto. En Paraguay usan la regla del INE con el agro incluido: el INE publica sólo la tasa no agropecuaria, que deja afuera a los ocupados más informales y queda como superposición. En Ecuador, el INEC sólo publica el empleo en el sector informal (la unidad productiva, no el puesto), así que el panel muestra el empleo informal que estima con las preguntas de la ENEMDU y deja la medida oficial como superposición. Cada encuesta cubre una población distinta, indicada junto a los indicadores de cada país: la EPH de Argentina cubre 31 aglomerados urbanos y las demás son nacionales (la de Paraguay no llega a Boquerón ni a Alto Paraguay; Brasil cuenta a los ocupados desde los 14 años). Como la informalidad rural es más alta que la urbana, comparar el nivel de Argentina con el nacional de los otros países exagera la distancia: en la comparación, la opción «Sólo urbano» deja a los demás países en su área urbana, lo más parecido a la encuesta argentina que permiten los datos (cada instituto define «urbano» a su manera). Para comparar tendencias se usa la serie más larga de cada país con el criterio del puesto (en Argentina, la serie larga, que queda unos 3 puntos por encima de la oficial; en Brasil, la que usa los aportes a la previsión, entre 1 y 3 puntos por debajo; en Ecuador, el empleo informal que arma el panel; en Paraguay, la regla del INE con el agro incluido). El tamaño del establecimiento y el quintil no se definen igual en las encuestas. Los ingresos están en monedas distintas: se comparan como índice del ingreso real (2016 = 100), que muestra cuánto creció cada uno. Chile usa, en la serie anual, el empleo informal por puesto de la CASEN (2000–2024, cada 2 o 3 años) y, en los trimestres, la tasa oficial del INE (desde el 3.er trimestre de 2017); su encuesta no releva ingresos, así que Chile no entra en las comparaciones de ingreso. Perú usa la ENAHO, una encuesta anual: sus valores son anuales también en los indicadores principales, y su serie es la regla del INEI reproducida (coincide con la oficial a una décima entre 2007 y 2023 y sigue en 2024 y 2025); sus ingresos incluyen el pago en especie y el autoconsumo. Bolivia usa la ECE del INE con la tasa de ocupación informal que el INE fijó en 2026, reproducida de la encuesta; no tiene datos comparables entre el 2.º trimestre de 2020 y el 4.º de 2021, y su quintil es de ingreso laboral. Uruguay usa la ECH anual del INE con el criterio del puesto (la regla que el INE aplica desde 2022, extendida a 2006–2025); su medida habitual, el no registro a la seguridad social, va como línea superpuesta; 2021 combina el panel telefónico y la implantación nueva. Colombia usa la GEIH del DANE con la ocupación informal oficial (CIET 17, desde 2022), calculada con el código del DANE, y antes, desde 2010, la regla del puesto con el cuestionario anterior (quiebre en 2022); su tamaño de empresa corta en 50 personas, su quintil es de ingreso laboral y sus ingresos no incluyen especie. Guatemala usa la ENEI (2013–2021) y la ENEIC (desde el 4.º trimestre de 2024) del INE, con quiebre entre ambas, con el empleo informal por puesto (afiliación al IGSS) como medida principal y la tasa oficial del INE, que es de sector, superpuesta; no tiene mapa (la base no trae el departamento) y sus ingresos incluyen especie (en la ENEIC). Honduras usa la EPHPM del INE, una encuesta anual (2021–2025), con el empleo informal por puesto construido por el panel y sin validación oficial, porque el INE no publica una tasa de informalidad (asalariados según el derecho a aguinaldo o décimo cuarto, independientes según el tamaño de la unidad); su tamaño de empresa corta en 10 personas y su quintil es de ingreso laboral. El Salvador usa la EHPM del BCR, una encuesta anual (2018–2025), con el empleo informal por puesto (cotización al ISSS o a una AFP; independientes según registro en impuestos o contabilidad) como medida principal y la tasa oficial del BCR, de sector informal y sólo urbana, superpuesta; su universo es de 16 años y más.",
+    "en": "All countries are shown with informal employment under the job-based criterion. In Argentina, Costa Rica, Mexico, Brazil and Chile the headline indicators use the statistics office's official measure. In Paraguay they use INE's rule with agriculture included: INE only publishes the non-agricultural rate, which leaves out the most informal workers and is kept as an overlay. In Ecuador, INEC only publishes employment in the informal sector (the production unit, not the job), so the dashboard shows the informal employment it estimates from ENEMDU's questions and keeps the official measure as an overlay. Each survey covers a different population, shown next to each country's indicators: Argentina's EPH covers 31 urban agglomerations and the others are national (Paraguay's does not reach Boquerón or Alto Paraguay; Brazil counts the employed from age 14). Since rural informality is higher than urban informality, comparing Argentina's level with the other countries' national levels overstates the gap: in the comparison, the «Urban only» option keeps the other countries to their urban areas, the closest the data allow to Argentina's survey (each statistics office defines «urban» in its own way). To compare trends, the longest job-based series for each country is used (for Argentina, the long series, about 3 points above the official one; for Brazil, the one based on social-security contributions, 1 to 3 points below; for Ecuador, the informal employment built by the dashboard; for Paraguay, INE's rule with agriculture included). Establishment size and income quintile are not defined the same way across surveys. Incomes are in different currencies: they are compared as an index of real income (2016 = 100), which shows how much each grew. Chile uses, in the annual series, job-based informal employment from CASEN (2000–2024, every 2–3 years) and, for quarters, INE's official rate (from Q3 2017); its survey collects no income, so Chile is left out of the income comparisons. Peru uses the ENAHO, an annual survey: its values are annual in the headline indicators too, and its series is INEI's rule reproduced (it matches the official rate to within a tenth over 2007–2023 and continues in 2024 and 2025); its incomes include payment in kind and own consumption. Bolivia uses INE's ECE with the informal employment rate INE set in 2026, reproduced from the survey; it has no comparable data from Q2 2020 to Q4 2021, and its quintile is of labour income. Uruguay uses INE's annual ECH under the job-based criterion (the rule INE applies since 2022, extended to 2006–2025); its usual measure, non-registration with social security, is the overlay line; 2021 combines half a year of the telephone panel and half a year of the new baseline. Colombia uses DANE's GEIH with the official informal employment measure (ICLS 17, since 2022), computed with DANE's code, and before that, from 2010, the job-based rule on the previous questionnaire (break in 2022); its firm size breaks at 50 people, its quintile is of labour income and its incomes exclude in-kind payments. Guatemala uses INE's ENEI (2013–2021) and ENEIC (since Q4 2024), with a break between them, with job-based informal employment (IGSS affiliation) as the main measure and INE's official rate, which is sector-based, overlaid; it has no map (the microdata lack the department) and its incomes include in-kind payments (ENEIC). Honduras uses INE's EPHPM, an annual survey (2021–2025), with job-based informal employment built by the dashboard and no official benchmark, because INE does not publish an informality rate (employees by entitlement to the thirteenth or fourteenth-month bonus, self-employed by unit size); its firm size breaks at 10 people and its quintile is of labour income. El Salvador uses BCR's EHPM, an annual survey (2018–2025), with job-based informal employment (contributions to the ISSS or a pension fund; self-employed by tax registration or accounts) as the main measure and BCR's official rate, which covers the urban informal sector only, overlaid; its universe is aged 16 and over."
   },
   "ingreso_def": {
     "_nota": "Que entra en el ingreso de la ocupacion principal de cada pais (pedido de Matias del 2026-11-18). Lo arma cubo_py/ingreso_def_registro.py; lo lee el HTML del panel.",

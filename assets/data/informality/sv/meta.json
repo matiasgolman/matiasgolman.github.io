@@ -1,0 +1,29 @@
+{
+  "pais": "El Salvador",
+  "iso": "sv",
+  "frecuencia": "anual",
+  "generado": "2026-12-05 04:34:56",
+  "fuente_calculo": "Python (cubo_py/pais_el_salvador.py)",
+  "ultimo_trimestre": {
+    "y": 2025,
+    "q": 0
+  },
+  "inicio_oficial": {
+    "y": 2018,
+    "q": 0
+  },
+  "cubo_anual": "EHPM anual del BCR/ONEC (una ronda por anio); sin serie trimestral",
+  "validacion_oficial": true,
+  "ultimo_anio": 2025,
+  "primer_anio": {
+    "1": 2018,
+    "2": 2018
+  },
+  "ultimo_anio_oficial": 2025,
+  "base_deflactor": {
+    "y": 2025,
+    "q": 0
+  },
+  "base_deflactor_texto": "2025-12",
+  "validacion": "54 de 54 cifras oficiales del BCR (tasa de informalidad urbana: total y sexo en 2018, 2019, 2020, 2022, 2023, 2025; 12 grupos de edad en 2018-2020) reproducidas por las armonizadas, diferencia maxima 0.00 pp; el cubo devuelve la tasa oficial (18/18, dif. max. 0.05 pp) y la tasa por puesto de las armonizadas (24/24). El BCR no publico la tasa en 2021, 2024"
+}
