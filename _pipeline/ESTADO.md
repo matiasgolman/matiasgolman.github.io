@@ -51,6 +51,7 @@ scroll.
 
 ## COLA DE TRABAJO
 
+- [ ] 2026-12-05 (Mapa de informalidad, corrida agendada): **El Salvador** se suma al panel (EHPM anual del BCR 2018–2025; principal: empleo informal por puesto; oficial del BCR, sector informal urbano, superpuesta y reproducida 54/54), commit local `0cb41f7`: `assets/data/informality/sv/`, `paises.json` y `_data/informality_countries.yml`. Falta el push de Matías (To-Do 12 del Mapa).
 - [x] 2026-12-01 (Mapa de informalidad, corrida agendada, mañana): **Costa Rica suma 2026T3** (ECE del INEC, versión 2.3 de Bases LATAM; valida 13/13), commit `2a26752`: sólo `assets/data/informality/cr/` (ingresos a precios de 2026T3). Push desde la VM con `--no-verify` y cabecera (TRAMPAS). Honduras 2018–2019 (`f4240c4`) lo subió Matías.
 - [x] 2026-12-01 (Mapa de informalidad, corrida agendada, madrugada): **Honduras** se suma al panel (EPHPM anual del INE 2021–2025, empleo informal por puesto «sin validación oficial» porque el INE no publica tasa), commit `f2d2227`: `assets/data/informality/hn/` (con `departamentos.geo.json`), `paises.json` y `_data/informality_countries.yml` (que de paso corrige `since` de Guatemala a 2013). 13 países.
 - [x] 2026-11-30 (Mapa de informalidad, corrida agendada, noche): Guatemala suma la ENEI 2013–2021 como serie larga anual (quiebre declarado frente a la ENEIC), commit `536a78e`: `assets/data/informality/gt/` y `paises.json`; con el mismo push subió Bolivia EH 2012–2015 (`946ae8a`). Push desde la VM con `--no-verify` y cabecera (TRAMPAS).
