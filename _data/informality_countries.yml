@@ -77,3 +77,9 @@
   since: 2021
   source_en: "the Permanent Multi-Purpose Household Survey (EPHPM) of Honduras's INE"
   source_es: "la Encuesta Permanente de Hogares de Propósitos Múltiples (EPHPM) del INE de Honduras"
+- iso: sv
+  name_en: "El Salvador"
+  name_es: "El Salvador"
+  since: 2018
+  source_en: "the Multi-Purpose Household Survey (EHPM) of El Salvador's BCR"
+  source_es: "la Encuesta de Hogares de Propósitos Múltiples (EHPM) del BCR de El Salvador"
