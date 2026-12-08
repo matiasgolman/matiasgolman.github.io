@@ -233,6 +233,11 @@ table.data td.low{color:var(--s4)}
 .maphint{font-family:var(--sans);font-size:var(--fs-s);color:var(--ink-soft);
   margin:.5rem 0 0;min-height:1.2em;text-align:center}
 .maphint b{color:var(--ink);font-weight:500}
+/* Latin America regional map (comparison view; pedido de Matías del 8-dic) */
+#latamMap .mapsvg{max-width:34rem}
+.lgd{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem 1rem;font-family:var(--sans);font-size:var(--fs-s);color:var(--ink-soft);padding:0 1.1rem .4rem}
+.lgd i{display:inline-block;width:.85rem;height:.85rem;margin-right:.35rem;vertical-align:-2px;border-radius:2px}
+.latam__note{font-family:var(--sans);font-size:var(--fs-s);line-height:1.55;color:var(--ink-soft);padding:0 1.1rem 1.1rem;margin:0}
 
 /* map scale legend */
 .scale{display:flex;align-items:center;gap:.5rem;padding:0 1.1rem 1rem;
@@ -565,6 +570,18 @@ svg.sw--line,table.data svg.sw--line{display:inline-block;width:1.35rem;height:.
     </div>
   </section>
 
+  <section class="sect" aria-labelledby="latamH">
+    <div class="sect__head"><h2 class="sect__title" id="latamH" data-t="latam_title">Mapa regional de América Latina</h2></div>
+    <div class="card">
+      <div class="card__head"><p class="card__sub" data-t="latam_sub">Tasa de informalidad de cada región en el último año con datos</p></div>
+      <div class="card__body"><div id="latamMap"></div>
+        <div class="loading" id="latamLoad" hidden><div><div class="spin"></div><span data-t="loading">Cargando…</span></div></div>
+      </div>
+      <div class="lgd" id="latamLgd"></div>
+      <p class="latam__note" id="latamNote"></p>
+    </div>
+  </section>
+
   <section class="sect" aria-labelledby="cnH">
     <div class="sect__head"><h2 class="sect__title" id="cnH" data-t="data_notes">Notas</h2></div>
     <div class="notes">
@@ -689,6 +706,14 @@ const T = {
   pp:{es:"pp",en:"pp"},
   informality_info:{es:"Definición de informalidad",en:"Definition of informal employment"},
   defs_title:{es:"Definiciones por país",en:"Definitions by country"},
+  latam_title:{es:"Mapa regional de América Latina",en:"Regional map of Latin America"},
+  latam_sub:{es:"Tasa de informalidad de cada región en el último año con datos, con la medida principal de su país",
+             en:"Informality rate of each region in the latest year with data, using its country's main measure"},
+  latam_years:{es:"Último año de cada país: ",en:"Latest year of each country: "},
+  latam_caveat:{es:"Las encuestas no definen igual la informalidad ni cubren lo mismo (en Argentina, sólo aglomerados urbanos): la tabla «Definiciones por país», en las notas, lo detalla.",
+                en:"Surveys do not define informality in the same way or cover the same population (in Argentina, urban agglomerations only): the table «Definitions by country», in the notes, gives the details."},
+  latam_none:{es:"Sin datos por región: ",en:"No regional data: "},
+  latam_click:{es:"Tocá una región para ir a su país.",en:"Click a region to open its country."},
   data_availability_notes:{es:"Disponibilidad de datos",en:"Data availability"},
   attrib:{es:'Datos y desarrollo de <a href="https://matiasgolman.github.io/">Matías Golman</a>, sobre {src}. Contacto: <a href="mailto:matias.golman@gmail.com">matias.golman@gmail.com</a>',
           en:'Data and development by <a href="https://matiasgolman.github.io/">Matías Golman</a>, from {src}. Contact: <a href="mailto:matias.golman@gmail.com">matias.golman@gmail.com</a>'},
@@ -1648,6 +1673,85 @@ async function renderMap(){
   finally{ $("#mapLoad").hidden = true; postHeight(); }
 }
 
+/* ---------- Latin America regional map (comparison view; pedido de Matías del 8-dic, DM-41) ----------
+   One SVG with the regions of every country that has a map, each coloured with its own country's main measure
+   (measOf) in that country's latest year in the snapshot ("p"), on one fixed scale so colours compare across
+   borders. Reuses each country's snapshot and GeoJSON (no extra data files). Countries without subnational data
+   (Guatemala's ENEIC) are listed under the map. Clicking a region opens that country. */
+const LATAM_BREAKS = [30, 40, 50, 60, 70, 80];
+async function snapOf(x, kind){
+  const sh = await loadSnap(x), c = sh.cols, m = measOf(x);
+  const idx = []; for(let i=0;i<sh.n;i++) if(c.k[i]===kind && c.v[i]===m) idx.push(i);
+  if(!idx.length) return null;
+  const y1 = Math.max.apply(null, idx.map(i=>c.y[i]));
+  return {year:y1, rows: idx.filter(i=>c.y[i]===y1).map(i=>({k:c.id[i], v:c.t[i]}))};
+}
+async function renderLatamMap(){
+  const box = $("#latamMap"); if(!box) return;
+  $("#latamLoad").hidden = false;
+  try{
+    const res = await Promise.all(REG.orden.map(async x=>{
+      if(!C(x) || !C(x).geo) return {x, none:true};
+      try{ const [sn, gj] = await Promise.all([snapOf(x, "p"), loadGeo(x)]); return {x, sn, gj}; }
+      catch(e){ console.error(e); return {x, none:true}; }
+    }));
+    if(mode!=="comp") return;
+    const items = [], none = [], years = {};
+    res.forEach(({x, sn, gj, none:nn})=>{
+      if(nn || !sn || !gj){ none.push(x); return; }
+      const PL = labs("p", x), es = (C(x).labels && C(x).labels.p && C(x).labels.p.es) || {};
+      const byId = {}, byName = {};
+      gj.features.forEach(f=>{
+        if(f.properties.id!=null) byId[String(f.properties.id)] = f;
+        byName[deacc(f.properties.name)] = f;
+        if(f.properties.kpi) byName[deacc(f.properties.kpi)] = f;
+      });
+      let n = 0;
+      sn.rows.forEach(r=>{
+        const nm = PL[r.k]; if(!nm) return;
+        const f = byId[String(r.k)] || byName[deacc(nm)] || byName[deacc(es[r.k]||"")];
+        if(f){ items.push({x, f, name:nm, v:r.v, y:sn.year}); n++; }
+      });
+      if(n) years[x] = sn.year; else none.push(x);
+    });
+    if(!items.length) throw new Error("latam map: no regions");
+    let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+    items.forEach(it=>ringsOf(it.f.geometry).forEach(r=>r.forEach(pt=>{
+      const a = mercX(pt[0]), b = mercY(pt[1]);
+      if(a<x0)x0=a; if(a>x1)x1=a; if(b<y0)y0=b; if(b>y1)y1=b;
+    })));
+    const PAD = 6, H = 900, sc = (H-2*PAD)/(y1-y0), W = Math.ceil((x1-x0)*sc) + 2*PAD;
+    const px = lon => PAD + (mercX(lon)-x0)*sc, py = lat => PAD + (mercY(lat)-y0)*sc;
+    const pathOf = geom => ringsOf(geom).map(r=>
+      r.map((pt,i)=>(i?"L":"M")+px(pt[0]).toFixed(1)+" "+py(pt[1]).toFixed(1)).join("")+"Z").join("");
+    const ramp = mapRamp();
+    const bucket = v => { let i = 0; while(i < LATAM_BREAKS.length && v >= LATAM_BREAKS[i]) i++; return ramp[Math.min(i, ramp.length-1)]; };
+    const surface = css("--paper-2");
+    const esc = s => String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+    const paths = items.map(it=>{
+      const lab = cname(it.x) + " · " + it.name, val = it.v.toFixed(1) + "% (" + it.y + ")";
+      return `<path d="${pathOf(it.f.geometry)}" fill="${bucket(it.v)}" stroke="${surface}" stroke-width="0.5"
+         stroke-linejoin="round" tabindex="0" role="listitem" data-x="${it.x}" data-n="${esc(lab)}" data-v="${esc(val)}"
+         aria-label="${esc(lab)}: ${esc(val)}" style="cursor:pointer"><title>${esc(lab)}: ${esc(val)}</title></path>`;
+    }).join("");
+    box.innerHTML = `<div class="mapbox"><svg viewBox="0 0 ${W} ${H}" class="mapsvg" role="list" aria-label="${esc(t("latam_title"))}"
+        preserveAspectRatio="xMidYMid meet">${paths}</svg><p class="maphint" id="latamHint">${t("latam_click")}</p></div>`;
+    const hint = $("#latamHint"), svg = box.querySelector("svg");
+    const show = e => { const el = e.target.closest("path"); if(!el) return; hint.innerHTML = `<b>${el.dataset.n}</b> · ${el.dataset.v}`; };
+    const clear = () => { hint.textContent = t("latam_click"); };
+    svg.addEventListener("mousemove", show); svg.addEventListener("mouseleave", clear);
+    svg.addEventListener("focusin", show);   svg.addEventListener("focusout", clear);
+    svg.addEventListener("click", e=>{ const el = e.target.closest("path"); if(!el) return;
+      const b = document.querySelector(`#ctrySeg button[data-iso="${el.dataset.x}"]`); if(b) b.click(); });
+    const labsB = ["< " + LATAM_BREAKS[0]].concat(LATAM_BREAKS.slice(0,-1).map((b,i)=>b + "–" + LATAM_BREAKS[i+1]), [LATAM_BREAKS[LATAM_BREAKS.length-1] + "+"]);
+    $("#latamLgd").innerHTML = labsB.map((l,i)=>`<span><i style="background:${ramp[Math.min(i, ramp.length-1)]}"></i>${l}%</span>`).join("");
+    const yl = REG.orden.filter(x=>years[x]).map(x=>cname(x) + " " + years[x]).join(", ");
+    $("#latamNote").innerHTML = t("latam_years") + yl + ". " + t("latam_caveat")
+      + (none.length ? " " + t("latam_none") + none.map(cname).join(", ") + "." : "");
+  }catch(e){ console.error(e); }
+  finally{ $("#latamLoad").hidden = true; postHeight(); }
+}
+
 /* ===========================================================================
    COMPARISON VIEW
    One line per country on the annual cube, longest series of each (v=2).
@@ -1980,7 +2084,7 @@ function setTheme(th, quiet){
 function redrawAll(){
   if(!iso) return;                 /* a theme message can arrive before init picks the country */
   lastForm = ""; lastFormC = "";
-  if(mode==="comp"){ renderCmpKpis(); renderCmp(); }
+  if(mode==="comp"){ renderCmpKpis(); renderCmp(); renderLatamMap(); }
   else { render(); renderSector(); renderMap(); renderKpis(); }
 }
 function yearsFor(m){
