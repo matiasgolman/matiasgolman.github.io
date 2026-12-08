@@ -1196,8 +1196,8 @@
           "en": "Official INE measure, average of the four quarters · "
         },
         "chart_meth": {
-          "es": "Serie anual: empleo informal por puesto con la CASEN (2000–2024, una ronda cada 2 o 3 años); la tasa oficial del INE (ENE) desde 2018 se puede superponer",
-          "en": "Annual series: job-based informal employment from CASEN (2000–2024, one round every 2–3 years); INE's official rate (ENE) from 2018 can be overlaid"
+          "es": "Serie anual: empleo informal por puesto con la CASEN (2000–2024, una ronda cada 2 o 3 años); la tasa oficial del INE (ENE) desde 2017 se puede superponer",
+          "en": "Annual series: job-based informal employment from CASEN (2000–2024, one round every 2–3 years); INE's official rate (ENE) from 2017 can be overlaid"
         },
         "map_title": {
           "es": "Por región",

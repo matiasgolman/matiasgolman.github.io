@@ -1,7 +1,7 @@
 {
   "pais": "Chile",
   "iso": "cl",
-  "generado": "2026-11-28 04:34:31",
+  "generado": "2026-12-08 14:39:33",
   "fuente_calculo": "Python (cubo_py/pais_chile.py)",
   "ultimo_trimestre": {
     "y": 2026,
@@ -11,13 +11,13 @@
     "y": 2017,
     "q": 3
   },
-  "ultimo_anio": 2025,
+  "ultimo_anio": 2026,
   "primer_anio": {
-    "1": 2018,
+    "1": 2017,
     "2": 2000
   },
   "ultimo_anio_v": {
-    "1": 2025,
+    "1": 2026,
     "2": 2024
   },
   "base_deflactor": {
