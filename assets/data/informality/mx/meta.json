@@ -1,7 +1,7 @@
 {
   "pais": "México",
   "iso": "mx",
-  "generado": "2026-12-07 04:34:30",
+  "generado": "2026-12-08 11:17:06",
   "fuente_calculo": "Python (cubo_py/pais_mexico.py)",
   "ultimo_trimestre": {
     "y": 2026,
@@ -11,7 +11,7 @@
     "y": 2005,
     "q": 1
   },
-  "ultimo_anio": 2025,
+  "ultimo_anio": 2026,
   "primer_anio": {
     "1": 2005,
     "2": 2005
