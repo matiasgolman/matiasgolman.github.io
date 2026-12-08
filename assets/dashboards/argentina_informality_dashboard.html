@@ -251,6 +251,15 @@ details.note[open] summary::before{content:"– "}
 .note__body{font-size:var(--fs-s);line-height:1.62;color:var(--ink-soft);
   margin:.6rem 0 0}
 .note__body strong{color:var(--ink);font-weight:600}
+/* Definitions table across countries (paises.json "definiciones"; pedido de Matías del 27-oct, ítem 3) */
+details.note--wide{grid-column:1/-1}
+details.note[hidden]{display:none}
+.note__body a{color:var(--green);text-decoration:underline;text-underline-offset:.16em;text-decoration-color:var(--ink-dim)}
+.defs__wrap{overflow-x:auto;margin-top:.7rem}
+table.defs{border-collapse:collapse;font-family:var(--sans);font-size:var(--fs-s);width:100%;min-width:52rem;color:var(--ink)}
+table.defs th,table.defs td{border-bottom:1px solid var(--rule);padding:.4rem .55rem;text-align:left;vertical-align:top;line-height:1.45}
+table.defs thead th{color:var(--ink-soft);font-weight:500}
+table.defs tbody th{font-weight:600;white-space:nowrap}
 
 /* --- attribution --- */
 .attrib{font-family:var(--sans);font-size:var(--fs-s);color:var(--ink-soft);
@@ -561,6 +570,8 @@ svg.sw--line,table.data svg.sw--line{display:inline-block;width:1.35rem;height:.
     <div class="notes">
       <details class="note" open><summary data-t="cmp_caveat_title">Qué se puede comparar y qué no</summary>
         <div class="note__body" id="cmpCaveat"></div></details>
+      <details class="note note--wide" id="defsNote" hidden><summary data-t="defs_title">Definiciones por país</summary>
+        <div class="note__body" id="defsBody"></div></details>
     </div>
   </section>
   </div>
@@ -677,6 +688,7 @@ const T = {
   cmp_area_only_urban:{es:"Encuesta sólo urbana (aparece únicamente en «Urbana»): ",en:"Urban-only survey (shown only under «Urban»): "},
   pp:{es:"pp",en:"pp"},
   informality_info:{es:"Definición de informalidad",en:"Definition of informal employment"},
+  defs_title:{es:"Definiciones por país",en:"Definitions by country"},
   data_availability_notes:{es:"Disponibilidad de datos",en:"Data availability"},
   attrib:{es:'Datos y desarrollo de <a href="https://matiasgolman.github.io/">Matías Golman</a>, sobre {src}. Contacto: <a href="mailto:matias.golman@gmail.com">matias.golman@gmail.com</a>',
           en:'Data and development by <a href="https://matiasgolman.github.io/">Matías Golman</a>, from {src}. Contact: <a href="mailto:matias.golman@gmail.com">matias.golman@gmail.com</a>'},
@@ -1917,6 +1929,24 @@ function sourceLine(){
   const md = META[iso];
   return t("subtitle") + (md ? " · " + md.primer_anio["2"] + "–" + md.ultimo_trimestre.y : "");
 }
+/* Definitions table (paises.json "definiciones", written by cubo_py/definiciones_registro.py):
+   one row per country in REG.orden; hidden if the block is missing. */
+function renderDefs(){
+  const box = $("#defsNote"), D = REG && REG.definiciones;
+  if(!box) return;
+  if(!D || !D.filas || !D.columnas){ box.hidden = true; return; }
+  const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const cols = Object.keys(D.columnas);
+  let h = "<p>" + ((D.intro||{})[lang]||"") + "</p><div class=\"defs__wrap\"><table class=\"defs\"><thead><tr>"
+    + cols.map(k=>"<th scope=\"col\">" + esc(D.columnas[k][lang]) + "</th>").join("") + "</tr></thead><tbody>";
+  REG.orden.forEach(x=>{
+    const f = D.filas[x]; if(!f || !C(x)) return;
+    h += "<tr><th scope=\"row\">" + esc(cname(x)) + "</th>"
+      + cols.slice(1).map(k=>"<td>" + esc((f[k]||{})[lang]) + "</td>").join("") + "</tr>";
+  });
+  $("#defsBody").innerHTML = h + "</tbody></table></div>";
+  box.hidden = false;
+}
 function applyI18n(){
   document.documentElement.lang = lang;
   $$("[data-t]").forEach(el=>{
@@ -1933,6 +1963,7 @@ function applyI18n(){
     : t("fuente");
   $("#attrib").innerHTML = t("attrib").replace("{src}", src);
   $("#cmpCaveat").innerHTML = REG.comparabilidad[lang];
+  renderDefs();
   $("#btnTable").textContent = $("#tableWrap").hidden ? t("show_table") : t("hide_table");
   $("#cTable").textContent = $("#cTableWrap").hidden ? t("show_table") : t("hide_table");
   $$("[data-lang]").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
