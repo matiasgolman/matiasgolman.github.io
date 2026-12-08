@@ -1,7 +1,7 @@
 {
   "pais": "Argentina",
   "iso": "ar",
-  "generado": "2026-11-12 22:01:46",
+  "generado": "2026-12-08 14:35:50",
   "fuente_calculo": "Python (cubo_py/pais_desde_stata.py, sobre el cross_paneles.dta de Stata)",
   "ultimo_trimestre": {
     "y": 2026,
@@ -11,9 +11,9 @@
     "y": 2023,
     "q": 4
   },
-  "ultimo_anio": 2025,
+  "ultimo_anio": 2026,
   "primer_anio": {
-    "1": 2024,
+    "1": 2023,
     "2": 2003
   },
   "base_deflactor": {
