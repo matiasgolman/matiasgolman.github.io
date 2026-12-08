@@ -715,6 +715,9 @@ const T = {
   latam_caveat:{es:"Las encuestas no definen igual la informalidad ni cubren lo mismo (en Argentina, sólo aglomerados urbanos): la tabla «Definiciones por país», en las notas, lo detalla.",
                 en:"Surveys do not define informality in the same way or cover the same population (in Argentina, urban agglomerations only): the table «Definitions by country», in the notes, gives the details."},
   latam_none:{es:"Sin datos por región: ",en:"No regional data: "},
+  latam_nodata:{es:"sin datos todavía",en:"no data yet"},
+  latam_nocover:{es:"zona que la encuesta no cubre",en:"area the survey does not cover"},
+  latam_nodata_lgd:{es:"Sin datos",en:"No data"},
   latam_national:{es:"total nacional (la encuesta no tiene regiones)",en:"national total (the survey has no regions)"},
   latam_whole:{es:"Con un solo valor nacional, porque su encuesta no identifica regiones: ",en:"Shown with one national value, because their survey does not identify regions: "},
   latam_click:{es:"Tocá una región para ir a su país.",en:"Click a region to open its country."},
@@ -945,7 +948,8 @@ const fmt = (v,metric) => v==null ? "–"
 
 /* Sparse series (2026-11-28, Chile CASEN: one round every 2-3 years): when more than a third of the years inside a line are
    empty, draw straight segments (no spline that would invent a curve between rounds) and a dot on every year with data. */
-function sparseFix(traces){
+function sparseFix(traces, noDots){
+  /* noDots (comparison charts, Matías 8-dic): straight segments only, no dots, so Chile looks like every other country */
   traces.forEach(tr=>{
     if(tr.type!=="scatter" || !Array.isArray(tr.y) || !tr.line || tr.y.length<4) return;
     const idx = tr.y.map((v,i)=> v==null ? -1 : i).filter(i=>i>=0);
@@ -953,6 +957,7 @@ function sparseFix(traces){
     const inner = idx[idx.length-1]-idx[0]+1, gaps = inner-idx.length;
     if(gaps/inner <= 1/3) return;
     tr.line = Object.assign({}, tr.line, {shape:"linear"});
+    if(noDots) return;
     const m = tr.marker || {}, sz = Array.isArray(m.size) ? m.size : null;
     tr.marker = Object.assign({}, m, {size: tr.y.map((v,i)=> v==null ? 0 : Math.max(6, sz ? (sz[i]||0) : (m.size||0))),
                                       symbol: m.symbol==="circle-open" ? tr.y.map((v,i)=> sz && sz[i] ? "circle-open" : "circle") : m.symbol});
@@ -960,7 +965,7 @@ function sparseFix(traces){
   return traces;
 }
 function reactOrRedraw(div, traces, layout, sig, which){
-  sparseFix(traces);
+  sparseFix(traces, which==="c");
   if(which==="c"){ if(sig !== lastFormC){ Plotly.purge(div); lastFormC = sig; } }
   else if(sig !== lastForm){ Plotly.purge(div); lastForm = sig; }
   Plotly.react(div, traces, layout, PLOT_CFG);
@@ -1693,6 +1698,11 @@ async function snapOf(x, kind){
 /* Countries whose microdata have no regions (Guatemala's ENEIC, Jamaica's LFS): the whole country as one area, with its
    national rate in its latest year (annual cube, main measure) and a country outline from Natural Earth (cubo_py/geo_pais.py). */
 const outlines = {};
+/* Silhouette of Latin America and the Caribbean under the data (Matías, 8-dic): countries without data yet and areas a survey
+   does not cover (Paraguay's Chaco) show in a neutral fill instead of a hole. cubo_py/latam_base.py, Natural Earth 1:50m. */
+const NE_ISO = {"032":"ar","068":"bo","076":"br","152":"cl","170":"co","188":"cr","218":"ec","222":"sv","320":"gt","340":"hn",
+                "388":"jm","484":"mx","600":"py","604":"pe","858":"uy"};
+const latamBase = () => getJson(DATA_DIR+"latam_base.geo.json", outlines, "_base");
 const outlineOf = x => getJson(DATA_DIR+x+"/pais.geo.json", outlines, x);
 async function natOf(x){
   const sh = await load("base", x), c = sh.cols;
@@ -1706,6 +1716,7 @@ async function renderLatamMap(){
   const box = $("#latamMap"); if(!box) return;
   $("#latamLoad").hidden = false;
   try{
+    const basePromise = latamBase().catch(e=>{ console.error(e); return null; });
     const res = await Promise.all(REG.orden.map(async x=>{
       if(!C(x)) return {x, none:true};
       try{
@@ -1735,8 +1746,10 @@ async function renderLatamMap(){
       if(n) years[x] = sn.year; else none.push(x);
     });
     if(!items.length) throw new Error("latam map: no regions");
+    const base = await basePromise;
+    const bfeats = base ? base.features : [];
     let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
-    items.forEach(it=>ringsOf(it.f.geometry).forEach(r=>r.forEach(pt=>{
+    (bfeats.length ? bfeats.map(f=>({f})) : items).forEach(it=>ringsOf(it.f.geometry).forEach(r=>r.forEach(pt=>{
       const a = mercX(pt[0]), b = mercY(pt[1]);
       if(a<x0)x0=a; if(a>x1)x1=a; if(b<y0)y0=b; if(b>y1)y1=b;
     })));
@@ -1748,7 +1761,14 @@ async function renderLatamMap(){
     const bucket = v => { let i = 0; while(i < LATAM_BREAKS.length && v >= LATAM_BREAKS[i]) i++; return ramp[Math.min(i, ramp.length-1)]; };
     const surface = css("--paper-2");
     const esc = s => String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
-    const paths = items.map(it=>{
+    const shown = new Set(items.map(it=>it.x));
+    const basePaths = bfeats.map(f=>{
+      const x = NE_ISO[f.properties.id], has = x && shown.has(x);
+      const lab = f.properties[lang] || f.properties.es, val = has ? t("latam_nocover") : t("latam_nodata");
+      return `<path d="${pathOf(f.geometry)}" fill="${css("--paper-3")}" stroke="${surface}" stroke-width="0.5" stroke-linejoin="round"
+         ${has ? `data-x="${x}" style="cursor:pointer"` : ""} data-n="${esc(lab)}" data-v="${esc(val)}"><title>${esc(lab)}: ${esc(val)}</title></path>`;
+    }).join("");
+    const paths = basePaths + items.map(it=>{
       const lab = cname(it.x) + " · " + it.name, val = it.v.toFixed(1) + "% (" + it.y + ")";
       return `<path d="${pathOf(it.f.geometry)}" fill="${bucket(it.v)}" stroke="${surface}" stroke-width="0.5"
          stroke-linejoin="round" tabindex="0" role="listitem" data-x="${it.x}" data-n="${esc(lab)}" data-v="${esc(val)}"
@@ -1761,10 +1781,11 @@ async function renderLatamMap(){
     const clear = () => { hint.textContent = t("latam_click"); };
     svg.addEventListener("mousemove", show); svg.addEventListener("mouseleave", clear);
     svg.addEventListener("focusin", show);   svg.addEventListener("focusout", clear);
-    svg.addEventListener("click", e=>{ const el = e.target.closest("path"); if(!el) return;
+    svg.addEventListener("click", e=>{ const el = e.target.closest("path"); if(!el || !el.dataset.x) return;
       const b = document.querySelector(`#ctrySeg button[data-iso="${el.dataset.x}"]`); if(b) b.click(); });
+    const noData = `<span><i style="background:${css("--paper-3")};outline:1px solid ${css("--rule")}"></i>${t("latam_nodata_lgd")}</span>`;
     const labsB = ["< " + LATAM_BREAKS[0]].concat(LATAM_BREAKS.slice(0,-1).map((b,i)=>b + "–" + LATAM_BREAKS[i+1]), [LATAM_BREAKS[LATAM_BREAKS.length-1] + "+"]);
-    $("#latamLgd").innerHTML = labsB.map((l,i)=>`<span><i style="background:${ramp[Math.min(i, ramp.length-1)]}"></i>${l}%</span>`).join("");
+    $("#latamLgd").innerHTML = labsB.map((l,i)=>`<span><i style="background:${ramp[Math.min(i, ramp.length-1)]}"></i>${l}%</span>`).join("") + (bfeats.length ? noData : "");
     const yl = REG.orden.filter(x=>years[x]).map(x=>cname(x) + " " + years[x]).join(", ");
     $("#latamNote").innerHTML = t("latam_years") + yl + ". " + t("latam_caveat")
       + (whole.length ? " " + t("latam_whole") + whole.map(cname).join(", ") + "." : "")
