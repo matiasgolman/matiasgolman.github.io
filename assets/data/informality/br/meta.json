@@ -1,7 +1,7 @@
 {
   "pais": "Brasil",
   "iso": "br",
-  "generado": "2026-11-24 15:27:30",
+  "generado": "2026-12-08 11:23:41",
   "fuente_calculo": "Python (cubo_py/pais_brasil.py)",
   "ultimo_trimestre": {
     "y": 2026,
@@ -11,9 +11,9 @@
     "y": 2015,
     "q": 4
   },
-  "ultimo_anio": 2025,
+  "ultimo_anio": 2026,
   "primer_anio": {
-    "1": 2016,
+    "1": 2015,
     "2": 2012
   },
   "base_deflactor": {
