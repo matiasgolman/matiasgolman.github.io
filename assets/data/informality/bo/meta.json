@@ -1,7 +1,7 @@
 {
   "pais": "Bolivia",
   "iso": "bo",
-  "generado": "2026-11-18 10:25:02",
+  "generado": "2026-12-08 11:29:52",
   "fuente_calculo": "Python (cubo_py/pais_bolivia.py)",
   "ultimo_trimestre": {
     "y": 2026,
@@ -21,10 +21,10 @@
       "q": 4
     }
   },
-  "ultimo_anio": 2025,
+  "ultimo_anio": 2026,
   "primer_anio": {
-    "1": 2016,
-    "2": 2016
+    "1": 2015,
+    "2": 2015
   },
   "base_deflactor": {
     "y": 2026,
