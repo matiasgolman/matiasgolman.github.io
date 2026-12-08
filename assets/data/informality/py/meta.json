@@ -1,7 +1,7 @@
 {
   "pais": "Paraguay",
   "iso": "py",
-  "generado": "2026-11-10 08:47:34",
+  "generado": "2026-12-08 11:25:48",
   "fuente_calculo": "Python (cubo_py/pais_paraguay.py)",
   "ultimo_trimestre": {
     "y": 2026,
@@ -11,7 +11,7 @@
     "y": 2017,
     "q": 1
   },
-  "ultimo_anio": 2025,
+  "ultimo_anio": 2026,
   "primer_anio": {
     "1": 2008,
     "2": 2008
