@@ -1,7 +1,7 @@
 {
   "pais": "Colombia",
   "iso": "co",
-  "generado": "2026-11-24 00:33:50",
+  "generado": "2026-12-08 14:53:38",
   "fuente_calculo": "Python (cubo_py/pais_colombia.py)",
   "ultimo_trimestre": {
     "y": 2026,
@@ -15,7 +15,7 @@
     "y": 2022,
     "q": 1
   },
-  "ultimo_anio": 2025,
+  "ultimo_anio": 2026,
   "primer_anio": {
     "1": 2022,
     "2": 2010
