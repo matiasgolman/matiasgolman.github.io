@@ -1765,7 +1765,7 @@ async function renderLatamMap(){
     const basePaths = bfeats.map(f=>{
       const x = NE_ISO[f.properties.id], has = x && shown.has(x);
       const lab = f.properties[lang] || f.properties.es, val = has ? t("latam_nocover") : t("latam_nodata");
-      return `<path d="${pathOf(f.geometry)}" fill="${css("--paper-3")}" stroke="${surface}" stroke-width="0.5" stroke-linejoin="round"
+      return `<path d="${pathOf(f.geometry)}" fill="${css("--rule")}" stroke="${surface}" stroke-width="0.5" stroke-linejoin="round"
          ${has ? `data-x="${x}" style="cursor:pointer"` : ""} data-n="${esc(lab)}" data-v="${esc(val)}"><title>${esc(lab)}: ${esc(val)}</title></path>`;
     }).join("");
     const paths = basePaths + items.map(it=>{
@@ -1783,7 +1783,7 @@ async function renderLatamMap(){
     svg.addEventListener("focusin", show);   svg.addEventListener("focusout", clear);
     svg.addEventListener("click", e=>{ const el = e.target.closest("path"); if(!el || !el.dataset.x) return;
       const b = document.querySelector(`#ctrySeg button[data-iso="${el.dataset.x}"]`); if(b) b.click(); });
-    const noData = `<span><i style="background:${css("--paper-3")};outline:1px solid ${css("--rule")}"></i>${t("latam_nodata_lgd")}</span>`;
+    const noData = `<span><i style="background:${css("--rule")}"></i>${t("latam_nodata_lgd")}</span>`;
     const labsB = ["< " + LATAM_BREAKS[0]].concat(LATAM_BREAKS.slice(0,-1).map((b,i)=>b + "–" + LATAM_BREAKS[i+1]), [LATAM_BREAKS[LATAM_BREAKS.length-1] + "+"]);
     $("#latamLgd").innerHTML = labsB.map((l,i)=>`<span><i style="background:${ramp[Math.min(i, ramp.length-1)]}"></i>${l}%</span>`).join("") + (bfeats.length ? noData : "");
     const yl = REG.orden.filter(x=>years[x]).map(x=>cname(x) + " " + years[x]).join(", ");
