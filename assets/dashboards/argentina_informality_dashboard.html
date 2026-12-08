@@ -256,6 +256,7 @@ details.note[open] summary::before{content:"– "}
 .note__body{font-size:var(--fs-s);line-height:1.62;color:var(--ink-soft);
   margin:.6rem 0 0}
 .note__body strong{color:var(--ink);font-weight:600}
+.ttl__ctry{color:var(--ink-soft);font-weight:inherit}
 /* Definitions table across countries (paises.json "definiciones"; pedido de Matías del 27-oct, ítem 3) */
 details.note--wide{grid-column:1/-1}
 details.note[hidden]{display:none}
@@ -585,7 +586,7 @@ svg.sw--line,table.data svg.sw--line{display:inline-block;width:1.35rem;height:.
   <section class="sect" aria-labelledby="cnH">
     <div class="sect__head"><h2 class="sect__title" id="cnH" data-t="data_notes">Notas</h2></div>
     <div class="notes">
-      <details class="note" open><summary data-t="cmp_caveat_title">Qué se puede comparar y qué no</summary>
+      <details class="note note--wide" open><summary data-t="cmp_caveat_title">Qué se puede comparar y qué no</summary>
         <div class="note__body" id="cmpCaveat"></div></details>
       <details class="note note--wide" id="defsNote" hidden><summary data-t="defs_title">Definiciones por país</summary>
         <div class="note__body" id="defsBody"></div></details>
@@ -713,6 +714,8 @@ const T = {
   latam_caveat:{es:"Las encuestas no definen igual la informalidad ni cubren lo mismo (en Argentina, sólo aglomerados urbanos): la tabla «Definiciones por país», en las notas, lo detalla.",
                 en:"Surveys do not define informality in the same way or cover the same population (in Argentina, urban agglomerations only): the table «Definitions by country», in the notes, gives the details."},
   latam_none:{es:"Sin datos por región: ",en:"No regional data: "},
+  latam_national:{es:"total nacional (la encuesta no tiene regiones)",en:"national total (the survey has no regions)"},
+  latam_whole:{es:"Con un solo valor nacional, porque su encuesta no identifica regiones: ",en:"Shown with one national value, because their survey does not identify regions: "},
   latam_click:{es:"Tocá una región para ir a su país.",en:"Click a region to open its country."},
   data_availability_notes:{es:"Disponibilidad de datos",en:"Data availability"},
   attrib:{es:'Datos y desarrollo de <a href="https://matiasgolman.github.io/">Matías Golman</a>, sobre {src}. Contacto: <a href="mailto:matias.golman@gmail.com">matias.golman@gmail.com</a>',
@@ -1686,19 +1689,35 @@ async function snapOf(x, kind){
   const y1 = Math.max.apply(null, idx.map(i=>c.y[i]));
   return {year:y1, rows: idx.filter(i=>c.y[i]===y1).map(i=>({k:c.id[i], v:c.t[i]}))};
 }
+/* Countries whose microdata have no regions (Guatemala's ENEIC, Jamaica's LFS): the whole country as one area, with its
+   national rate in its latest year (annual cube, main measure) and a country outline from Natural Earth (cubo_py/geo_pais.py). */
+const outlines = {};
+const outlineOf = x => getJson(DATA_DIR+x+"/pais.geo.json", outlines, x);
+async function natOf(x){
+  const sh = await load("base", x), c = sh.cols;
+  const idx = select(sh, {v:measOf(x), g:99, r:99, e:99, c:99});
+  if(!idx.length) return null;
+  const y1 = Math.max.apply(null, idx.map(i=>c.y[i]));
+  const i1 = idx.find(i=>c.y[i]===y1);
+  return {year:y1, rows:[{k:0, v:c.t[i1]}]};
+}
 async function renderLatamMap(){
   const box = $("#latamMap"); if(!box) return;
   $("#latamLoad").hidden = false;
   try{
     const res = await Promise.all(REG.orden.map(async x=>{
-      if(!C(x) || !C(x).geo) return {x, none:true};
-      try{ const [sn, gj] = await Promise.all([snapOf(x, "p"), loadGeo(x)]); return {x, sn, gj}; }
-      catch(e){ console.error(e); return {x, none:true}; }
+      if(!C(x)) return {x, none:true};
+      try{
+        if(!C(x).geo){ const [sn, gj] = await Promise.all([natOf(x), outlineOf(x)]); return {x, sn, gj, whole:true}; }
+        const [sn, gj] = await Promise.all([snapOf(x, "p"), loadGeo(x)]); return {x, sn, gj};
+      }catch(e){ console.error(e); return {x, none:true}; }
     }));
     if(mode!=="comp") return;
-    const items = [], none = [], years = {};
-    res.forEach(({x, sn, gj, none:nn})=>{
+    const items = [], none = [], years = {}, whole = [];
+    res.forEach(({x, sn, gj, none:nn, whole:wh})=>{
       if(nn || !sn || !gj){ none.push(x); return; }
+      if(wh){ gj.features.forEach(f=>items.push({x, f, name:t("latam_national"), v:sn.rows[0].v, y:sn.year}));
+        years[x] = sn.year; whole.push(x); return; }
       const PL = labs("p", x), es = (C(x).labels && C(x).labels.p && C(x).labels.p.es) || {};
       const byId = {}, byName = {};
       gj.features.forEach(f=>{
@@ -1747,6 +1766,7 @@ async function renderLatamMap(){
     $("#latamLgd").innerHTML = labsB.map((l,i)=>`<span><i style="background:${ramp[Math.min(i, ramp.length-1)]}"></i>${l}%</span>`).join("");
     const yl = REG.orden.filter(x=>years[x]).map(x=>cname(x) + " " + years[x]).join(", ");
     $("#latamNote").innerHTML = t("latam_years") + yl + ". " + t("latam_caveat")
+      + (whole.length ? " " + t("latam_whole") + whole.map(cname).join(", ") + "." : "")
       + (none.length ? " " + t("latam_none") + none.map(cname).join(", ") + "." : "");
   }catch(e){ console.error(e); }
   finally{ $("#latamLoad").hidden = true; postHeight(); }
@@ -2067,6 +2087,10 @@ function applyI18n(){
     : t("fuente");
   $("#attrib").innerHTML = t("attrib").replace("{src}", src);
   $("#cmpCaveat").innerHTML = REG.comparabilidad[lang];
+  /* Country name next to the titles of the country view (Matías, 8-dic: the charts did not say which country they show) */
+  if(mode!=="comp") ["#iaH", ".card__title[data-t=sector_title]", ".card__title[data-t=map_title]"].forEach(q=>{
+    const el = $(q); if(!el) return;
+    const sp = document.createElement("span"); sp.className = "ttl__ctry"; sp.textContent = " · " + cname(iso); el.appendChild(sp); });
   renderDefs();
   $("#btnTable").textContent = $("#tableWrap").hidden ? t("show_table") : t("hide_table");
   $("#cTable").textContent = $("#cTableWrap").hidden ? t("show_table") : t("hide_table");
