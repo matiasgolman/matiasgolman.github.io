@@ -2487,5 +2487,348 @@
       "es": "Sólo ingreso monetario: no incluye pagos en especie ni autoconsumo. Salario antes de descuentos o ganancia neta del negocio.",
       "en": "Monetary income only: excludes in-kind payments and own consumption. Gross wage or the business's net profit."
     }
+  },
+  "definiciones": {
+    "_nota": "Tabla de definiciones entre paises (pedido de Matias del 2026-10-27, item 3; DM-40 provisoria). La arma cubo_py/definiciones_registro.py; la lee el HTML del panel (notas de la comparacion).",
+    "intro": {
+      "es": "Todos los países se muestran con el criterio del puesto de trabajo de las <a href=\"https://www.ilo.org/resource/guidelines-concerning-statistical-definition-informal-employment\" target=\"_blank\" rel=\"noopener\">directrices de la 17.ª CIET</a> (OIT, 2003). Un asalariado es informal si su trabajo no tiene la protección de la seguridad social, y un patrón o cuentapropista, si su negocio no está registrado; los trabajadores familiares no remunerados son informales en todos los países. Cada instituto aplica ese criterio con las preguntas de su encuesta, así que la condición para ser formal cambia de un país a otro, como resume la tabla. El sector informal, que mira la unidad productiva y no el puesto, viene de la <a href=\"https://www.ilo.org/resource/resolution-concerning-statistics-employment-informal-sector\" target=\"_blank\" rel=\"noopener\">resolución de la 15.ª CIET</a> (1993); la <a href=\"https://www.ilo.org/resource/resolution-concerning-statistics-informal-economy\" target=\"_blank\" rel=\"noopener\">resolución de la 21.ª CIET</a> (2023) actualiza las dos normas y los institutos la están adoptando. Las estimaciones de la OIT para cada país, con su propia armonización, están en <a href=\"https://ilostat.ilo.org/topics/informality/\" target=\"_blank\" rel=\"noopener\">ILOSTAT</a>.",
+      "en": "Every country is shown with the job-based criterion of the <a href=\"https://www.ilo.org/resource/guidelines-concerning-statistical-definition-informal-employment\" target=\"_blank\" rel=\"noopener\">17th ICLS guidelines</a> (ILO, 2003). An employee is informal if the job is not covered by social security, and an employer or own-account worker if the business is not registered; contributing family workers are informal in every country. Each statistics office applies the criterion with the questions of its own survey, so the condition for being formal differs between countries, as the table summarises. The informal sector, which looks at the production unit rather than the job, comes from the <a href=\"https://www.ilo.org/resource/resolution-concerning-statistics-employment-informal-sector\" target=\"_blank\" rel=\"noopener\">15th ICLS resolution</a> (1993); the <a href=\"https://www.ilo.org/resource/resolution-concerning-statistics-informal-economy\" target=\"_blank\" rel=\"noopener\">21st ICLS resolution</a> (2023) updates both standards and statistics offices are adopting it. The ILO's own estimates for each country, with its own harmonisation, are in <a href=\"https://ilostat.ilo.org/topics/informality/\" target=\"_blank\" rel=\"noopener\">ILOSTAT</a>."
+    },
+    "columnas": {
+      "pais": {
+        "es": "País",
+        "en": "Country"
+      },
+      "encuesta": {
+        "es": "Encuesta y cobertura",
+        "en": "Survey and coverage"
+      },
+      "medida": {
+        "es": "Medida que usa el panel",
+        "en": "Measure used in the dashboard"
+      },
+      "asal": {
+        "es": "Asalariado o doméstico formal si",
+        "en": "Employee or domestic worker is formal if"
+      },
+      "indep": {
+        "es": "Patrón o cuentapropista formal si",
+        "en": "Employer or own-account worker is formal if"
+      },
+      "valida": {
+        "es": "Contraste con el instituto",
+        "en": "Check against the statistics office"
+      }
+    },
+    "filas": {
+      "ar": {
+        "encuesta": {
+          "es": "EPH (INDEC), trimestral; 31 aglomerados urbanos",
+          "en": "EPH (INDEC), quarterly; 31 urban agglomerations"
+        },
+        "medida": {
+          "es": "Metodología INDEC N.º 43 (desde fines de 2023); para tendencias, una serie larga con regla fija desde 2003",
+          "en": "INDEC Methodology No. 43 (since late 2023); for trends, a long series with a fixed rule since 2003"
+        },
+        "asal": {
+          "es": "le hacen descuentos jubilatorios",
+          "en": "pension contributions are deducted from the wage"
+        },
+        "indep": {
+          "es": "la actividad está registrada (aportes, inscripción y facturación; en la serie larga, aproximado con preguntas que existen desde 2003)",
+          "en": "the activity is registered (contributions, tax registration and invoicing; in the long series, approximated with questions asked since 2003)"
+        },
+        "valida": {
+          "es": "reproduce las tasas del INDEC",
+          "en": "reproduces INDEC's rates"
+        }
+      },
+      "cr": {
+        "encuesta": {
+          "es": "ECE (INEC), trimestral; nacional",
+          "en": "ECE (INEC), quarterly; national"
+        },
+        "medida": {
+          "es": "clasificación oficial del INEC, desde el 3.er trimestre de 2010",
+          "en": "INEC's official classification, since the third quarter of 2010"
+        },
+        "asal": {
+          "es": "tiene rebajo de seguro social",
+          "en": "social security is deducted from the wage"
+        },
+        "indep": {
+          "es": "el negocio está inscrito o lleva contabilidad formal",
+          "en": "the business is registered or keeps formal accounts"
+        },
+        "valida": {
+          "es": "reproduce al decimal las tasas del INEC",
+          "en": "reproduces INEC's rates to one decimal"
+        }
+      },
+      "mx": {
+        "encuesta": {
+          "es": "ENOE (INEGI), trimestral; nacional",
+          "en": "ENOE (INEGI), quarterly; national"
+        },
+        "medida": {
+          "es": "tasa de informalidad laboral 1 (TIL1) del INEGI, desde 2005",
+          "en": "INEGI's labour informality rate 1 (TIL1), since 2005"
+        },
+        "asal": {
+          "es": "tiene seguridad social por su trabajo (el trabajo doméstico remunerado cuenta como informal)",
+          "en": "the job gives access to social security (paid domestic work counts as informal)"
+        },
+        "indep": {
+          "es": "el negocio lleva registros contables (la agricultura de subsistencia cuenta como informal)",
+          "en": "the business keeps accounting records (subsistence agriculture counts as informal)"
+        },
+        "valida": {
+          "es": "total y por sexo, a dos décimas como máximo",
+          "en": "total and by sex, within 0.2 points"
+        }
+      },
+      "br": {
+        "encuesta": {
+          "es": "PNAD Contínua (IBGE), trimestral; nacional, ocupados de 14 años y más",
+          "en": "PNAD Contínua (IBGE), quarterly; national, employed aged 14 and over"
+        },
+        "medida": {
+          "es": "medida oficial del IBGE (desde fines de 2015); para tendencias, una serie larga desde 2012",
+          "en": "IBGE's official measure (since late 2015); for trends, a long series since 2012"
+        },
+        "asal": {
+          "es": "tiene carteira de trabalho firmada (los asalariados públicos y estatutarios son formales)",
+          "en": "has a signed work card, carteira de trabalho (public employees are formal)"
+        },
+        "indep": {
+          "es": "el negocio está en el registro de personas jurídicas, CNPJ (en la serie larga, si aporta a la previsión social)",
+          "en": "the business is in the legal entities register, CNPJ (in the long series, if the person contributes to social insurance)"
+        },
+        "valida": {
+          "es": "total, sexo y edad, a cinco centésimas como máximo",
+          "en": "total, sex and age, within 0.05 points"
+        }
+      },
+      "ec": {
+        "encuesta": {
+          "es": "ENEMDU (INEC), trimestral; nacional",
+          "en": "ENEMDU (INEC), quarterly; national"
+        },
+        "medida": {
+          "es": "empleo informal por puesto armado por el panel; el INEC publica sólo el sector informal, que se puede superponer",
+          "en": "job-based informal employment built by the dashboard; INEC only publishes the informal sector, which can be overlaid"
+        },
+        "asal": {
+          "es": "está afiliado a la seguridad social",
+          "en": "is affiliated to social security"
+        },
+        "indep": {
+          "es": "el negocio no está en el sector informal (tiene RUC o 100 personas o más)",
+          "en": "the business is not in the informal sector (it has a tax number, RUC, or 100 or more workers)"
+        },
+        "valida": {
+          "es": "el sector informal reproduce al INEC a cinco centésimas; la medida por puesto no tiene cifra oficial",
+          "en": "the informal sector reproduces INEC within 0.05 points; the job-based measure has no official figure"
+        }
+      },
+      "py": {
+        "encuesta": {
+          "es": "EPHC (INE), trimestral; nacional sin Boquerón ni Alto Paraguay",
+          "en": "EPHC (INE), quarterly; national except Boquerón and Alto Paraguay"
+        },
+        "medida": {
+          "es": "regla del INE con el agro incluido; el INE publica sólo la tasa no agropecuaria, que se puede superponer",
+          "en": "INE's rule including agriculture; INE only publishes the non-agricultural rate, which can be overlaid"
+        },
+        "asal": {
+          "es": "aporta a una caja de jubilación",
+          "en": "contributes to a pension fund"
+        },
+        "indep": {
+          "es": "el negocio tiene RUC",
+          "en": "the business has a tax number, RUC"
+        },
+        "valida": {
+          "es": "reproduce la tasa no agropecuaria del INE (trimestral y anual por sexo, área, edad y departamento)",
+          "en": "reproduces INE's non-agricultural rate (quarterly, and annual by sex, area, age and department)"
+        }
+      },
+      "cl": {
+        "encuesta": {
+          "es": "CASEN (Ministerio de Desarrollo Social), 2000–2024, cada 2 o 3 años; ENE (INE), trimestral desde 2017; nacionales",
+          "en": "CASEN (Ministry of Social Development), 2000–2024, every 2 or 3 years; ENE (INE), quarterly since 2017; both national"
+        },
+        "medida": {
+          "es": "en los años, empleo informal por puesto de la CASEN; en los trimestres, la tasa oficial del INE",
+          "en": "annual figures, job-based informal employment from the CASEN; quarterly figures, INE's official rate"
+        },
+        "asal": {
+          "es": "CASEN, cotizó el mes pasado en un sistema previsional; ENE, el empleador cotiza por él a salud y a previsión",
+          "en": "CASEN, contributed to a pension scheme last month; ENE, the employer pays health and pension contributions"
+        },
+        "indep": {
+          "es": "CASEN, da boleta o factura (cuando no se pregunta, si cotiza); ENE, registro en el SII o contabilidad separada",
+          "en": "CASEN, issues receipts or invoices (when not asked, if the person contributes); ENE, registered with the tax office (SII) or separate accounts"
+        },
+        "valida": {
+          "es": "la ENE reproduce exactamente al INE; la CASEN, el porcentaje de ocupados que cotiza del Ministerio",
+          "en": "the ENE reproduces INE exactly; the CASEN, the Ministry's share of contributing workers"
+        }
+      },
+      "pe": {
+        "encuesta": {
+          "es": "ENAHO (INEI), anual; nacional",
+          "en": "ENAHO (INEI), annual; national"
+        },
+        "medida": {
+          "es": "regla del INEI reproducida con las preguntas de la encuesta, desde 2007",
+          "en": "INEI's rule reproduced with the survey questions, since 2007"
+        },
+        "asal": {
+          "es": "el centro de trabajo le paga el seguro de salud (hasta 2011, si le descuentan aportes a pensiones)",
+          "en": "the employer pays health insurance (until 2011, if pension contributions are deducted)"
+        },
+        "indep": {
+          "es": "el negocio está registrado en la SUNAT (las unidades agropecuarias, pesqueras y mineras de los hogares son siempre informales)",
+          "en": "the business is registered with the tax office, SUNAT (household farming, fishing and mining units are always informal)"
+        },
+        "valida": {
+          "es": "coincide con la oficial a una décima en 2007–2023",
+          "en": "matches the official rate within 0.1 points in 2007–2023"
+        }
+      },
+      "bo": {
+        "encuesta": {
+          "es": "ECE (INE), trimestral; nacional",
+          "en": "ECE (INE), quarterly; national"
+        },
+        "medida": {
+          "es": "tasa de ocupación informal que el INE y UDAPE fijaron en 2026",
+          "en": "the informal employment rate set by INE and UDAPE in 2026"
+        },
+        "asal": {
+          "es": "aporta a la Gestora Pública (antes, las AFP) o, sin dato de aporte, tiene seguro de salud por su trabajo",
+          "en": "contributes to the public pension manager (formerly the AFPs) or, without contribution data, has health insurance through the job"
+        },
+        "indep": {
+          "es": "el negocio tiene NIT en el régimen general, lleva contabilidad o, si no sabe, tiene más de cinco personas",
+          "en": "the business has a tax number (NIT) in the general regime, keeps accounts or, if unknown, has more than five workers"
+        },
+        "valida": {
+          "es": "a menos de una décima desde 2022 y de 0,4 puntos en 2015–2020",
+          "en": "within 0.1 points since 2022 and 0.4 points in 2015–2020"
+        }
+      },
+      "uy": {
+        "encuesta": {
+          "es": "ECH (INE), anual; nacional",
+          "en": "ECH (INE), annual; national"
+        },
+        "medida": {
+          "es": "criterio del puesto con la regla del INE, desde 2006; el no registro a la seguridad social se puede superponer",
+          "en": "job-based criterion with INE's rule, since 2006; non-registration in social security can be overlaid"
+        },
+        "asal": {
+          "es": "aporta a una caja de jubilaciones por su trabajo principal, y por todo su salario en el sector privado",
+          "en": "contributes to a pension fund in the main job, and on the full wage in the private sector"
+        },
+        "indep": {
+          "es": "aporta a una caja de jubilaciones (lo que exige que el negocio esté registrado)",
+          "en": "contributes to a pension fund (which requires the business to be registered)"
+        },
+        "valida": {
+          "es": "el no registro, al centésimo; el criterio del puesto, por su distancia con el no registro en 2022–2024",
+          "en": "non-registration, to two decimals; the job-based rate, through its gap with non-registration in 2022–2024"
+        }
+      },
+      "co": {
+        "encuesta": {
+          "es": "GEIH (DANE), mensual; nacional",
+          "en": "GEIH (DANE), monthly; national"
+        },
+        "medida": {
+          "es": "ocupación informal oficial del DANE desde 2022; 2010–2021 con la misma idea y el cuestionario anterior (quiebre en 2022)",
+          "en": "DANE's official informal employment since 2022; 2010–2021 with the same approach and the previous questionnaire (break in 2022)"
+        },
+        "asal": {
+          "es": "cotiza a salud y a pensión por su trabajo (los empleados públicos son formales)",
+          "en": "contributes to health and pension insurance through the job (public employees are formal)"
+        },
+        "indep": {
+          "es": "el negocio está en el registro mercantil y lo renovó, lleva contabilidad o, si no sabe, por el tamaño y el oficio",
+          "en": "the business is in the commercial register and renewed it, keeps accounts or, if unknown, by size and occupation"
+        },
+        "valida": {
+          "es": "a menos de una décima desde 2022",
+          "en": "within 0.1 points since 2022"
+        }
+      },
+      "gt": {
+        "encuesta": {
+          "es": "ENEIC (INE), trimestral desde 2024, y ENEI 2013–2021; nacional",
+          "en": "ENEIC (INE), quarterly since 2024, and ENEI 2013–2021; national"
+        },
+        "medida": {
+          "es": "empleo informal por puesto armado por el panel; la tasa oficial del INE usa una regla de sector y se puede superponer",
+          "en": "job-based informal employment built by the dashboard; INE's official rate uses a sector rule and can be overlaid"
+        },
+        "asal": {
+          "es": "está afiliado al IGSS (en el gobierno, también si tiene contrato por tiempo indefinido)",
+          "en": "is affiliated to the social security institute, IGSS (in government, also with a permanent contract)"
+        },
+        "indep": {
+          "es": "regla del INE, por el tamaño de la empresa y el nivel educativo (la encuesta no pregunta el registro)",
+          "en": "INE's rule, by firm size and education (the survey does not ask about registration)"
+        },
+        "valida": {
+          "es": "la tasa oficial, a menos de una décima; la medida por puesto no tiene cifra oficial",
+          "en": "the official rate, within 0.1 points; the job-based measure has no official figure"
+        }
+      },
+      "hn": {
+        "encuesta": {
+          "es": "EPHPM (INE), anual; nacional",
+          "en": "EPHPM (INE), annual; national"
+        },
+        "medida": {
+          "es": "empleo informal por puesto armado por el panel",
+          "en": "job-based informal employment built by the dashboard"
+        },
+        "asal": {
+          "es": "tiene derecho a aguinaldo o a décimo cuarto salario (la encuesta no pregunta la cotización)",
+          "en": "is entitled to the thirteenth or fourteenth month bonus (the survey does not ask about contributions)"
+        },
+        "indep": {
+          "es": "la unidad tiene 11 personas o más (la encuesta no pregunta el registro)",
+          "en": "the unit has 11 or more workers (the survey does not ask about registration)"
+        },
+        "valida": {
+          "es": "sin validación oficial, porque el INE no publica una tasa de informalidad",
+          "en": "no official check, since INE publishes no informality rate"
+        }
+      },
+      "sv": {
+        "encuesta": {
+          "es": "EHPM (BCR), anual; nacional",
+          "en": "EHPM (BCR), annual; national"
+        },
+        "medida": {
+          "es": "empleo informal por puesto armado por el panel; la tasa oficial del BCR es el sector informal urbano y se puede superponer",
+          "en": "job-based informal employment built by the dashboard; the BCR's official rate is the urban informal sector and can be overlaid"
+        },
+        "asal": {
+          "es": "cotiza al ISSS o a una AFP (o a los regímenes de la Fuerza Armada, el magisterio o el INPEP)",
+          "en": "contributes to the social security institute (ISSS) or a pension fund (or the armed forces, teachers' or INPEP schemes)"
+        },
+        "indep": {
+          "es": "el negocio está registrado en impuestos o lleva contabilidad completa (2010–2014, con una regla aproximada)",
+          "en": "the business is registered for tax or keeps full accounts (2010–2014, with an approximate rule)"
+        },
+        "valida": {
+          "es": "la tasa oficial, 174 de 174 cifras; la medida por puesto no tiene cifra oficial",
+          "en": "the official rate, 174 of 174 figures; the job-based measure has no official figure"
+        }
+      }
+    }
   }
 }
