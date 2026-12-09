@@ -1,7 +1,7 @@
 {
   "pais": "Ecuador",
   "iso": "ec",
-  "generado": "2026-11-10 09:11:05",
+  "generado": "2026-12-09 06:08:39",
   "fuente_calculo": "Python (cubo_py/pais_ecuador.py)",
   "ultimo_trimestre": {
     "y": 2026,
@@ -11,8 +11,8 @@
     "y": 2021,
     "q": 3
   },
-  "cubo_anual": "diciembre 2007-2020 (puntual, nacional; sin provincia) y bases anuales del INEC (factor anual, representativas por provincia) desde 2021; diciembre 2020 con aviso (D-27/D-38)",
-  "ultimo_anio": 2025,
+  "cubo_anual": "diciembre 2007-2020 (puntual, nacional; sin provincia) y bases anuales del INEC (factor anual, representativas por provincia) desde 2021; diciembre 2020 con aviso (D-27/D-38); el ano posterior a la ultima base anual, con las bases trimestrales que haya (sin provincia; DM-38b)",
+  "ultimo_anio": 2026,
   "primer_anio": {
     "1": 2007,
     "2": 2007
