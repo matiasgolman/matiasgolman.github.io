@@ -1,0 +1,23 @@
+{
+  "pais": "Jamaica",
+  "iso": "jm",
+  "generado": "2026-12-09 12:15:58",
+  "fuente_calculo": "Python (cubo_py/pais_jamaica.py)",
+  "ultimo_trimestre": {
+    "y": 2023,
+    "q": 4
+  },
+  "inicio_oficial": {
+    "y": 2021,
+    "q": 1
+  },
+  "validacion_oficial": false,
+  "ultimo_anio": 2023,
+  "primer_anio": {
+    "1": 2021,
+    "2": 2021
+  },
+  "ultimo_anio_oficial": 2023,
+  "sin_ingresos": true,
+  "validacion": "Sin validacion oficial de la informalidad (STATIN no la publica antes de 2024; DM-18). Las armonizadas reproducen lo que publica STATIN: 60 de 60 cifras (tasa de desocupacion y de participacion, total y por sexo, de cada ronda 2021T1-2023T4) dentro de 0.15 pp, diferencia maxima 0.07 pp; ocupados 27 de 30 dentro del 0,5 % (enero de 2021 usa la poblacion anterior a la revision de STATIN); el cubo devuelve las tasas de las armonizadas (30 de 30). Contraste externo: ILOSTAT 2023 = 54,6 % (hombres 63,5, mujeres 44,2), alrededor de 1 punto debajo de esta medida"
+}

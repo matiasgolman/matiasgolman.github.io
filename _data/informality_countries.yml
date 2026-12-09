@@ -50,7 +50,7 @@
 - iso: bo
   name_en: "Bolivia"
   name_es: "Bolivia"
-  since: 2016
+  since: 2015
   source_en: "the Continuous Employment Survey (ECE) of Bolivia's INE"
   source_es: "la Encuesta Continua de Empleo (ECE) del INE de Bolivia"
 - iso: uy
@@ -80,6 +80,12 @@
 - iso: sv
   name_en: "El Salvador"
   name_es: "El Salvador"
-  since: 2018
+  since: 2010
   source_en: "the Multi-Purpose Household Survey (EHPM) of El Salvador's BCR"
   source_es: "la Encuesta de Hogares de Propósitos Múltiples (EHPM) del BCR de El Salvador"
+- iso: jm
+  name_en: "Jamaica"
+  name_es: "Jamaica"
+  since: 2021
+  source_en: "the Labour Force Survey of the Statistical Institute of Jamaica (STATIN)"
+  source_es: "la Encuesta de Fuerza de Trabajo (Labour Force Survey) del Instituto de Estadística de Jamaica (STATIN)"
