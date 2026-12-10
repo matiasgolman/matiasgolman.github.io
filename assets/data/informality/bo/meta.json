@@ -1,11 +1,11 @@
 {
   "pais": "Bolivia",
   "iso": "bo",
-  "generado": "2026-12-08 11:29:52",
+  "generado": "2026-12-10 04:38:02",
   "fuente_calculo": "Python (cubo_py/pais_bolivia.py)",
   "ultimo_trimestre": {
     "y": 2026,
-    "q": 1
+    "q": 2
   },
   "inicio_oficial": {
     "y": 2015,
@@ -28,7 +28,7 @@
   },
   "base_deflactor": {
     "y": 2026,
-    "q": 1
+    "q": 2
   },
-  "validacion": "102 de 102 contrastes clave (TOI trimestral nacional, urbana y rural 2015T4-2025T3 y urbana por sexo y edad) dentro de 0.5 pp, diferencia maxima 0.33 pp (2022T1-2025T3: 0.07); 0 avisos (cifras preliminares del INE)"
+  "validacion": "105 de 105 contrastes clave (TOI trimestral nacional, urbana y rural 2015T4-2025T3 y urbana por sexo y edad) dentro de 0.5 pp, diferencia maxima 0.33 pp (2022T1-2025T3: 0.07); 0 avisos (cifras preliminares del INE)"
 }
